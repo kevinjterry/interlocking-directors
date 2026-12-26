@@ -39,3 +39,7 @@ export const readable = (note: string) =>
       day: 'numeric',
     }),
   );
+
+/** On phones the whole page scrolls, with the map held at the top. On larger screens only the panel does. */
+export const pageScrolls = () => getComputedStyle(document.body).display === 'block';
+export const isTouch = matchMedia('(pointer: coarse)');

@@ -1,7 +1,7 @@
 import './fonts.ts';
 import './style.css';
 import { loadFile, readBoards, SECTORS } from './data.ts';
-import { $, el } from './dom.ts';
+import { $, el, pageScrolls } from './dom.ts';
 import { restartFacts, showLocalFact, startFacts } from './facts.ts';
 import {
   DEFENSE,
@@ -58,6 +58,19 @@ function readView(): View {
   return { type: 'home' };
 }
 
+/** On phones, bring the map and the start of the panel into view when something is opened */
+let opened = false;
+function scrollToView(view: View) {
+  const first = !opened;
+  opened = true;
+  if (first || !pageScrolls()) return;
+  const mapTop = document.querySelector('header')!.offsetHeight;
+  const top = view.type === 'connect' ? $('panel').offsetTop : mapTop;
+  if (view.type === 'home' && scrollY <= top) return;
+  const smooth = scrollY < top && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+}
+
 const homeTitle = document.title;
 function showView() {
   const view = readView();
@@ -82,6 +95,7 @@ function showView() {
   if (view.type === 'ripple') view.degrees = distancesFrom(view.company);
   stopRipple();
   state.view = view;
+  document.body.dataset.view = view.type;
   groupMenu.value = state.group === NONE ? '' : String(state.group);
   const subject =
     view.type === 'company'
@@ -97,6 +111,7 @@ function showView() {
   pointAt([]);
   emphasise();
   renderPanel();
+  scrollToView(view);
   reveal();
   draw();
   showLocalFact();

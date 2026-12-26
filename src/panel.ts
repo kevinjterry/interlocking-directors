@@ -1,6 +1,6 @@
 // The panel beside the map: overview, company, person and "connect two companies".
 import { edgarUrl, reportUrl, SECTORS, type Company, type Link, type Person, type Seat } from './data.ts';
-import { $, el, externalLink, number, listNames, percent, plural, readable } from './dom.ts';
+import { $, el, externalLink, number, listNames, percent, plural, readable, isTouch } from './dom.ts';
 import {
   DEFENSE,
   EXECUTIVE,
@@ -216,7 +216,7 @@ function connectPanel({ from }: Extract<View, { type: 'connect' }>): Content {
     el(
       'p',
       {},
-      'Find the shortest chain of shared directors between them. Search, or click squares in the web.',
+      'Find the shortest chain of shared directors between them. Search, or pick companies on the map.',
     ),
     ...companyBoxes(from, null),
     button('Surprise me', connectRandomPair),
@@ -470,7 +470,10 @@ function overview(): Content {
     el(
       'p',
       {},
-      'Bigger squares have more links, and sit nearer the middle of their sector. Click one to see its board.',
+      'Bigger squares have more links, and sit nearer the middle of their sector. ' +
+        (isTouch.matches && innerWidth < 600
+          ? 'Tap a sector to zoom in, then a company to see its board.'
+          : 'Click one to see its board.'),
     ),
     el('div', { class: 'tabs' }, tabButton('companies', 'Companies'), tabButton('people', 'People')),
     el(

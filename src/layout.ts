@@ -5,7 +5,7 @@ import { graph } from './graph.ts';
 /** A company's square has the area of a circle of its radius. This is half its side, for a radius of 1. */
 export const HALF_SIDE = Math.sqrt(Math.PI) / 2;
 /** The width of a grid cell, just larger than the biggest square */
-const CELL = 19;
+export const CELL = 19;
 
 export interface Cluster {
   sector: number;

@@ -32,6 +32,9 @@ body {
   height: 100%;
 }
 body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -104,8 +107,10 @@ select {
   text-overflow: ellipsis;
   cursor: pointer;
 }
-select:hover {
-  background-color: var(--rule);
+@media (hover: hover) {
+  select:hover {
+    background-color: var(--rule);
+  }
 }
 input::-webkit-search-cancel-button {
   appearance: none;
@@ -204,6 +209,9 @@ canvas {
   width: 100%;
   height: 100%;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   cursor: grab;
 }
 canvas.hot {
@@ -234,6 +242,9 @@ canvas.drag {
   display: grid;
   gap: 6px;
 }
+#fit span:last-child {
+  display: none;
+}
 #zoom button,
 .btn {
   min-width: 44px;
@@ -243,10 +254,12 @@ canvas.drag {
   border-radius: 8px;
   cursor: pointer;
 }
-#connect:hover,
-#zoom button:hover,
-.btn:hover {
-  background: var(--rule);
+@media (hover: hover) {
+  #connect:hover,
+  #zoom button:hover,
+  .btn:hover {
+    background: var(--rule);
+  }
 }
 aside {
   grid-area: 2/2/4/3;
@@ -286,10 +299,12 @@ aside p {
   text-decoration: none;
   padding: 10px 0;
 }
-#sourcelink:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  #sourcelink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 aside a,
 .link {
@@ -355,8 +370,10 @@ aside .hint {
   background: var(--wash);
   cursor: pointer;
 }
-#factnav button:hover {
-  background: var(--rule);
+@media (hover: hover) {
+  #factnav button:hover {
+    background: var(--rule);
+  }
 }
 #zoom svg,
 #factnav svg {
@@ -408,8 +425,10 @@ aside .hint {
   border-width: 0 0 1.5px 1.5px;
   rotate: 45deg;
 }
-.back:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .back:hover {
+    color: var(--ink);
+  }
 }
 ul.list,
 ol.path {
@@ -434,8 +453,10 @@ ul.list li {
   background: none;
   cursor: pointer;
 }
-.row:hover {
-  background: var(--wash);
+@media (hover: hover) {
+  .row:hover {
+    background: var(--wash);
+  }
 }
 .rings {
   margin: 12px -6px 0;
@@ -474,8 +495,10 @@ ul.list li {
   text-align: left;
   cursor: pointer;
 }
-.also button:hover {
-  background: var(--rule);
+@media (hover: hover) {
+  .also button:hover {
+    background: var(--rule);
+  }
 }
 .path .via {
   margin-left: 11px;
@@ -597,6 +620,101 @@ ul.list li {
   }
 }
 
+/* Phones and upright tablets: the page scrolls as one, and the map stays at the top while it does */
+@media (max-width: 800px) and (min-height: 501px),
+  (max-width: 599px),
+  (max-width: 1100px) and (orientation: portrait) and (min-height: 501px) {
+  html,
+  body {
+    height: auto;
+  }
+  body.app {
+    display: block;
+    overflow: visible;
+  }
+  #stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: clamp(250px, 48svh, 90vw);
+    background: var(--bg);
+  }
+  aside {
+    min-height: 54svh;
+    overflow: visible;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  #sourcelink {
+    display: block;
+    position: absolute;
+    top: 4px;
+    right: 16px;
+    font-size: 15px;
+  }
+  /* Leave the room to the search boxes and the keyboard */
+  [data-view='connect'] #stage {
+    position: relative;
+  }
+  .hits {
+    max-height: 42svh;
+  }
+}
+@media (max-width: 599px) {
+  header {
+    padding: 12px 16px 6px;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+  .find {
+    order: 1;
+    flex: 1 1 calc(100% - 140px) !important;
+  }
+  #connect {
+    order: 2;
+    flex: none;
+    font-size: 15px;
+  }
+  #connect span,
+  #fit span:first-child {
+    display: none;
+  }
+  #fit span:last-child {
+    display: inline;
+  }
+  #zoom button {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  [data-view='connect'] aside {
+    min-height: 100svh;
+  }
+  #list,
+  #sector {
+    order: 3;
+    flex: 1 1 40%;
+  }
+  canvas {
+    touch-action: pan-y;
+  }
+  .zoomed canvas {
+    touch-action: none;
+  }
+  #zoom {
+    right: 10px;
+    bottom: 10px;
+  }
+  #stage:not(.zoomed) #zoom {
+    display: none;
+  }
+  #facts {
+    height: 100px;
+  }
+  body:not([data-view='home']) #facts {
+    display: none;
+  }
+}
+
 /* Sources page */
 .page {
   max-width: 960px;
@@ -608,8 +726,10 @@ ul.list li {
   color: var(--soft);
   text-decoration: none;
 }
-.page a.back:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .page a.back:hover {
+    color: var(--ink);
+  }
 }
 .page h1 {
   font-size: 40px;
