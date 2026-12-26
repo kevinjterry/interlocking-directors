@@ -35,6 +35,8 @@ The site is plain TypeScript with no framework. It loads one data file, `public/
 | `src/graph.ts` | Links, distances and routes |
 | `src/layout.ts`, `src/map.ts` | Placing and drawing the squares |
 | `src/panel.ts`, `src/search.ts` | The side panel and search boxes |
+| `src/phone.ts` | The screens only phones have |
+| `src/parts.ts` | Pieces the panel and phone screens share |
 | `src/ripple.ts` | The ripple's controls |
 | `src/facts.ts` | The rotating facts |
 | `src/sources.ts` | The sources page |
@@ -86,7 +88,7 @@ python3 scripts/build_web.py        # write public/data/boards.json
 ```
 
 Downloads are kept in `data/raw/`. To look for newer filings, delete `data/raw/submissions/` first. A few
-dates are written into `scripts/fetch_filings.py` and `src/panel.ts`, so check those when refreshing everything.
+dates are written into `scripts/fetch_filings.py` and `src/data.ts`, so check those when refreshing everything.
 
 ## License
 

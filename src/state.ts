@@ -1,6 +1,6 @@
 // What the page is showing. The address after # names the view, so every view can be linked to.
 import type { Boards, Company, Person } from './data.ts';
-import { graph, NONE, type Routes } from './graph.ts';
+import { graph, GROUPS, NONE, type Routes } from './graph.ts';
 
 export type View =
   | { type: 'home' }
@@ -23,6 +23,10 @@ export const state = {
   /** The highlighted sector or group */
   group: NONE,
   tab: 'companies' as 'companies' | 'people',
+  /** Phones only: the whole map, filling the screen */
+  fullMap: false,
+  /** How many screens back the first one is */
+  depth: 0,
 };
 
 export const companyKey = (c: Company) => (c.ticker || c.name).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -32,6 +36,12 @@ export const personHash = (p: Person) => 'p-' + p.id;
 export const pathHash = (a: Company, b: Company, route = 0) =>
   `path-${companyKey(a)}-${companyKey(b)}` + (route ? `-${route + 1}` : '');
 
+export const groupHash = (group: number) => 'in-' + GROUPS[group].toLowerCase().replace(/[^a-z]+/g, '-');
+
+export function goBack() {
+  if (state.depth > 0) history.back();
+  else go('');
+}
 export function go(hash: string) {
   if (location.hash.slice(1) === hash) dispatchEvent(new HashChangeEvent('hashchange'));
   else location.hash = hash;

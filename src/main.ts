@@ -1,7 +1,7 @@
 import './fonts.ts';
 import './style.css';
 import { loadFile, readBoards, SECTORS } from './data.ts';
-import { $, el, pageScrolls } from './dom.ts';
+import { $, el, isPhone, pageScrolls } from './dom.ts';
 import { restartFacts, showLocalFact, startFacts } from './facts.ts';
 import {
   DEFENSE,
@@ -9,6 +9,7 @@ import {
   EXECUTIVE,
   SAME_INDUSTRY,
   graph,
+  GROUPS,
   LISTS,
   NONE,
   shortestRoutes,
@@ -19,7 +20,7 @@ import { draw, emphasise, pointAt, resetMap, reveal, startMap } from './map.ts';
 import { renderPanel, startPanel } from './panel.ts';
 import { stopRipple } from './ripple.ts';
 import { indexNames, searchBox } from './search.ts';
-import { choose, companyKey, go, goHome, personHash, state, type View } from './state.ts';
+import { choose, companyKey, go, goBack, goHome, groupHash, personHash, state, type View } from './state.ts';
 
 const listMenu = $<HTMLSelectElement>('list');
 const groupMenu = $<HTMLSelectElement>('sector');
@@ -55,15 +56,32 @@ function readView(): View {
     const person = state.boards.people.find((p) => p.id === hash.slice(2));
     if (person) return { type: 'person', person };
   }
+  const group = GROUPS.findIndex((_, i) => groupHash(i) === hash);
+  // On a phone each sector is a screen of its own. Elsewhere it stays chosen until it is changed.
+  if (group >= 0 || isPhone.matches) state.group = group;
   return { type: 'home' };
 }
 
-/** On phones, bring the map and the start of the panel into view when something is opened */
+/** Number each step in the browser's history, to know how far back the site goes and where each page was */
+const scrolled: number[] = [];
+function trackHistory() {
+  const known: number | undefined = history.state?.step;
+  const step = known ?? (scrolled.length ? state.depth + 1 : 0);
+  if (known === undefined) {
+    history.replaceState({ step }, '');
+    scrolled.length = step;
+    scrolled[step] = 0;
+  }
+  state.depth = step;
+  return scrolled[step] ?? 0;
+}
+
+/** On tablets, bring the map and the start of the panel into view when something is opened */
 let opened = false;
 function scrollToView(view: View) {
   const first = !opened;
   opened = true;
-  if (first || !pageScrolls()) return;
+  if (first || isPhone.matches || !pageScrolls()) return;
   const mapTop = document.querySelector('header')!.offsetHeight;
   const top = view.type === 'connect' ? $('panel').offsetTop : mapTop;
   if (view.type === 'home' && scrollY <= top) return;
@@ -73,7 +91,9 @@ function scrollToView(view: View) {
 
 const homeTitle = document.title;
 function showView() {
+  const place = trackHistory();
   const view = readView();
+  state.fullMap = isPhone.matches && location.hash === '#map';
   // A link to something outside the chosen list opens the full list
   const needed =
     view.type === 'company' || view.type === 'ripple'
@@ -95,7 +115,7 @@ function showView() {
   if (view.type === 'ripple') view.degrees = distancesFrom(view.company);
   stopRipple();
   state.view = view;
-  document.body.dataset.view = view.type;
+  document.body.dataset.view = state.fullMap ? 'map' : view.type;
   groupMenu.value = state.group === NONE ? '' : String(state.group);
   const subject =
     view.type === 'company'
@@ -111,14 +131,40 @@ function showView() {
   pointAt([]);
   emphasise();
   renderPanel();
-  scrollToView(view);
+  if (isPhone.matches) scrollTo(0, place);
+  else scrollToView(view);
   reveal();
   draw();
   showLocalFact();
 }
 
 function listen() {
-  addEventListener('hashchange', showView);
+  addEventListener('hashchange', () => {
+    const calm = !isPhone.matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !document.startViewTransition) return showView();
+    // A quick second tap skips the first animation, which counts as an error unless it is caught
+    let shown = false;
+    const show = () => {
+      if (!shown) showView();
+      shown = true;
+    };
+    const change = document.startViewTransition(show);
+    change.ready.catch(() => {});
+    // The page must change even if the animation is held up, such as by the keyboard closing
+    setTimeout(show, 300);
+  });
+  addEventListener('scroll', () => (scrolled[state.depth] = scrollY), { passive: true });
+  const phoneSetUp = () => {
+    if (isPhone.matches) history.scrollRestoration = 'manual';
+    // The lists aren't offered on a phone, so don't leave one on
+    if (isPhone.matches && graph.list !== 'all') switchList('all');
+  };
+  phoneSetUp();
+  isPhone.addEventListener('change', () => {
+    phoneSetUp();
+    showView();
+  });
+  $('mapback').addEventListener('click', goBack);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && state.view.type !== 'home') goHome();
   });

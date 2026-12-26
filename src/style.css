@@ -659,60 +659,231 @@ ul.list li {
     max-height: 42svh;
   }
 }
+#mapback {
+  display: none;
+}
+
+/* Phones: screens built around one company at a time */
 @media (max-width: 599px) {
-  header {
-    padding: 12px 16px 6px;
+  .brand,
+  #connect,
+  #list,
+  #sector,
+  #sourcelink,
+  #facts,
+  #stage {
+    display: none;
   }
-  .brand h1 {
-    font-size: 22px;
+  header {
+    padding: 12px 16px 4px;
   }
   .find {
-    order: 1;
-    flex: 1 1 calc(100% - 140px) !important;
+    flex: 1 1 100%;
   }
-  #connect {
-    order: 2;
-    flex: none;
+  [data-view='connect'] header,
+  [data-view='path'] header,
+  [data-view='map'] header,
+  [data-view='map'] aside {
+    display: none;
+  }
+  aside {
+    min-height: 0;
+    padding-top: 12px;
+  }
+  .back {
+    padding: 10px 12px 10px 0;
+    margin: -8px 0 2px;
     font-size: 15px;
   }
-  #connect span,
+  h2 {
+    font-size: 27px;
+  }
+  aside p {
+    font-size: 15px;
+  }
+  aside .lead {
+    font-size: 16px;
+  }
+  /* These lists are short, and rows that change height as they appear would move under a finger */
+  ul.list li {
+    content-visibility: visible;
+  }
+  .ways {
+    display: flex;
+    gap: 8px;
+  }
+  .ways .btn {
+    flex: 1 1 auto;
+    margin-right: 0;
+  }
+  .sectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .sectors .btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .name {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+  }
+  .name b {
+    color: var(--ink);
+    font-family: var(--heading);
+    font-weight: 400;
+  }
+  .also button {
+    min-height: 36px;
+  }
+  /* The whole map, and the ripple's smaller one */
+  [data-view='map'] #stage {
+    display: block;
+    position: fixed;
+    inset: 0;
+    height: auto;
+  }
+  [data-view='map'] #mapback {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 16px;
+    margin: 0;
+  }
+  [data-view='ripple'] #stage {
+    display: block;
+  }
+  [data-view='ripple'] header {
+    display: none;
+  }
+  [data-view='ripple'] canvas {
+    touch-action: pan-y;
+  }
+  [data-view='ripple'] .zoomed canvas {
+    touch-action: none;
+  }
   #fit span:first-child {
     display: none;
   }
   #fit span:last-child {
     display: inline;
   }
+  #zoom {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
   #zoom button {
     padding: 0 14px;
     font-size: 15px;
   }
-  [data-view='connect'] aside {
-    min-height: 100svh;
-  }
-  #list,
-  #sector {
-    order: 3;
-    flex: 1 1 40%;
-  }
-  canvas {
-    touch-action: pan-y;
-  }
-  .zoomed canvas {
-    touch-action: none;
-  }
-  #zoom {
-    right: 10px;
-    bottom: 10px;
-  }
   #stage:not(.zoomed) #zoom {
     display: none;
   }
-  #facts {
-    height: 100px;
+}
+
+/* A small web on phones: one company in the middle, the ones it shares directors with on either side */
+.web {
+  position: relative;
+  display: grid;
+  grid-template-columns: 41% 18% 41%;
+  margin: 14px 0 6px;
+}
+.web svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.web path {
+  fill: none;
+  stroke: var(--c);
+  vector-effect: non-scaling-stroke;
+}
+.web ul {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.web li {
+  height: 64px;
+  padding: 4px 0;
+}
+.web button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wash);
+  text-align: left;
+  cursor: pointer;
+}
+.web span {
+  flex: 1;
+}
+.web b,
+.web small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.web b {
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.web small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.web .middle {
+  z-index: 1;
+  place-self: center;
+}
+.middle .dot {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 5px var(--bg);
+  view-transition-name: middle;
+}
+@media (max-width: 359px) {
+  .web button {
+    gap: 6px;
+    padding: 0 6px;
   }
-  body:not([data-view='home']) #facts {
-    display: none;
+  .web b {
+    font-size: 12.5px;
   }
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.28s;
 }
 
 /* Sources page */
@@ -770,6 +941,11 @@ ul.list li {
 }
 .page span {
   display: block;
+}
+.page footer {
+  margin-top: 56px;
+  color: var(--soft);
+  font-size: 14px;
 }
 .columns {
   columns: 2;

@@ -25,7 +25,8 @@ export interface Cluster {
 }
 export let clusters: Cluster[] = [];
 
-export function layout(wide: boolean) {
+/** `beside` puts the labels of the outermost sectors next to them when the map is tall */
+export function layout(wide: boolean, beside = true) {
   const { companies } = graph;
   const members = SECTORS.map((_, sector) => companies.filter((c) => c.sector === sector));
   const scale = Math.sqrt(companies.length / 500) + 0.05;
@@ -48,17 +49,24 @@ export function layout(wide: boolean) {
         c.y = (row + cells[i][1]) * CELL;
       });
   });
-  clusters = members.map((list, sector) => measure(list, sector, centers[sector], wide, radiusY));
+  clusters = members.map((list, sector) => measure(list, sector, centers[sector], wide || !beside, radiusY));
 }
 
-/** The closest cells to the middle of a grid, nearest first */
+/** The cells of a block as close to square as the count allows, nearest the middle first. Spare cells are left
+ * empty at the corners. */
 function cellsFromMiddle(count: number): [number, number][] {
-  const reach = Math.ceil(Math.sqrt(count));
-  const cells: [number, number][] = [];
-  for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) cells.push([x, y]);
-  return cells
-    .sort((a, b) => Math.hypot(...a) - Math.hypot(...b) || Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]))
-    .slice(0, count);
+  const columns = Math.ceil(Math.sqrt(count));
+  const rows = Math.ceil(count / columns);
+  const middleX = (columns - 1) / 2;
+  const middleY = (rows - 1) / 2;
+  const distance = ([x, y]: [number, number]) => Math.hypot(x - middleX, y - middleY);
+  return Array.from({ length: columns * rows }, (_, i): [number, number] => [
+    i % columns,
+    Math.floor(i / columns),
+  ])
+    .sort((a, b) => distance(a) - distance(b) || a[1] - b[1] || a[0] - b[0])
+    .slice(0, count)
+    .map(([x, y]) => [x - Math.floor(middleX), y - Math.floor(middleY)]);
 }
 
 /** Centers spaced along the ellipse by arc length, so each gets room in proportion to its weight */

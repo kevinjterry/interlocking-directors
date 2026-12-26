@@ -94,7 +94,33 @@ export function searchBox(
           el('small', {}, detail),
         );
         item.addEventListener('pointerdown', (e) => e.preventDefault());
+        item.addEventListener('mousedown', (e) => e.preventDefault());
         item.addEventListener('click', () => pick(entry));
+        // iPhones close the keyboard, and with it this list, before the click arrives. So a tap counts as soon
+        // as the finger lifts, unless it was scrolling the list.
+        let start = 0;
+        let tapping = false;
+        item.addEventListener(
+          'touchstart',
+          (e) => {
+            tapping = e.touches.length === 1;
+            start = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+        item.addEventListener(
+          'touchmove',
+          (e) => {
+            if (Math.abs(e.touches[0].clientY - start) > 10) tapping = false;
+          },
+          { passive: true },
+        );
+        item.addEventListener('touchcancel', () => (tapping = false));
+        item.addEventListener('touchend', (e) => {
+          if (!tapping) return;
+          e.preventDefault();
+          pick(entry);
+        });
         return item;
       }),
     );

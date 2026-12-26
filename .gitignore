@@ -16,3 +16,4 @@ data/directors.json
 
 # Rankings that belong to other publishers. The sources page links to them.
 data/lists/
+tmp/

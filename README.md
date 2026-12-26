@@ -2,6 +2,8 @@
 
 ![The map, with each company as a square colored by sector and a line for every shared director](docs/screenshot.png)
 
+**[interlockingdirectors.com](https://interlockingdirectors.com)**
+
 An interactive map showing how major US companies connect through shared board members, known as
 [interlocking directorates](https://en.wikipedia.org/wiki/Interlocking_directorate).
 

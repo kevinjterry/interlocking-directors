@@ -30,6 +30,8 @@ export const fold = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 export const listNames = (names: string[]) => new Intl.ListFormat('en-US').format(names);
+export const longDate = (day: string) =>
+  new Date(day + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 /** Notes on when a source was read, with dates spelled out */
 export const readable = (note: string) =>
   note.replace('live page', 'company web page').replace(/\d{4}-\d{2}-\d{2}/g, (day) =>
@@ -42,4 +44,5 @@ export const readable = (note: string) =>
 
 /** On phones the whole page scrolls, with the map held at the top. On larger screens only the panel does. */
 export const pageScrolls = () => getComputedStyle(document.body).display === 'block';
-export const isTouch = matchMedia('(pointer: coarse)');
+/** Phones get their own screens, built around one company at a time instead of the whole map */
+export const isPhone = matchMedia('(max-width: 599px)');

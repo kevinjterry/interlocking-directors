@@ -1,7 +1,7 @@
 // The map itself: drawing on the canvas, zooming, panning and hovering.
 import { SECTORS, SHORT_SECTORS, type Company, type Link } from './data.ts';
-import { $, el, plural } from './dom.ts';
-import { EXECUTIVE, executiveSeats, graph, groupLinks, inGroup, NONE } from './graph.ts';
+import { $, el, isPhone, plural } from './dom.ts';
+import { EXECUTIVE, executiveSeats, graph, groupLinks, inGroup } from './graph.ts';
 import { CELL, clusters, HALF_SIDE, layout } from './layout.ts';
 import { choose, goHome, state } from './state.ts';
 
@@ -23,6 +23,8 @@ let bodyFont = '';
 const CURVE = 0.22; // how far links bend toward the middle
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+/** Phones only show the map on some screens */
+let shown = false;
 let width = 0;
 let height = 0;
 let wide: boolean | null = null;
@@ -128,6 +130,7 @@ function linkOwner(link: Link): Company | null {
 
 let queued = 0;
 export function draw() {
+  if (!shown) return;
   queued ||= requestAnimationFrame(() => {
     queued = 0;
     paint();
@@ -491,7 +494,7 @@ function drawLabels() {
     const ring = graph.ranked.filter((c) => view.degrees.get(c) === view.step);
     if (spreading === 1 && (zoomedIn || ring.length <= 20)) ring.forEach((c) => nameCompany(c));
   } else if (
-    view.type === 'home' && isPhone()
+    view.type === 'home' && isPhone.matches
       ? CELL * camera.zoom > 38
       : zoomedIn || (litCompanies && view.type !== 'home')
   )
@@ -506,7 +509,7 @@ function frame(companies: Iterable<Company>, maxZoom: number): Camera {
   const ys = [...companies].map((c) => c.y);
   const [left, right] = [Math.min(...xs), Math.max(...xs)];
   const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
-  const marginX = width < 600 ? 14 : wide ? Math.min(90, width * 0.09) : 84;
+  const marginX = isPhone.matches ? 14 : wide ? Math.min(90, width * 0.09) : 84;
   const marginY = Math.min(48, Math.max(28, height * 0.12));
   return {
     x: (left + right) / 2,
@@ -519,7 +522,6 @@ function frame(companies: Iterable<Company>, maxZoom: number): Camera {
   };
 }
 const fitAll = () => frame(graph.companies, 3);
-const isPhone = () => width < 600;
 const isZoomedIn = () => camera.zoom > fitZoom * 1.02;
 
 let flight = 0;
@@ -547,7 +549,7 @@ function flyTo(target: Camera) {
 }
 function zoomAt(px: number, py: number, factor: number) {
   cancelAnimationFrame(flight);
-  const zoom = Math.min(fitZoom * 14, Math.max(fitZoom * (isPhone() ? 1 : 0.6), camera.zoom * factor));
+  const zoom = Math.min(fitZoom * 14, Math.max(fitZoom * (isPhone.matches ? 1 : 0.6), camera.zoom * factor));
   const x = (px - width / 2) / camera.zoom + camera.x;
   const y = (py - height / 2) / camera.zoom + camera.y;
   camera = { zoom, x: x - (px - width / 2) / zoom, y: y - (py - height / 2) / zoom };
@@ -555,8 +557,9 @@ function zoomAt(px: number, py: number, factor: number) {
 }
 /** Move only if something highlighted is out of sight */
 export function reveal() {
+  if (!shown) return;
   const { type } = state.view;
-  if (isPhone() && (type === 'home' || type === 'connect')) {
+  if (isPhone.matches && (type === 'home' || type === 'connect')) {
     const sector = type === 'home' ? graph.companies.filter((c) => c.sector === state.group) : [];
     return flyTo(sector.length ? frame(sector, fitZoom * 5) : fitAll());
   }
@@ -573,21 +576,21 @@ export function reveal() {
 }
 /** Lay the map out again after the list changes */
 export function resetMap() {
-  layout(!!wide);
+  layout(!!wide, !isPhone.matches);
   forgetPictures();
   camera = fitAll();
   fitZoom = camera.zoom;
 }
 function resize() {
   const box = stage.getBoundingClientRect();
-  if (!box.width || !box.height) return;
+  shown = !!box.width && !!box.height;
+  if (!shown) return;
   const wasFitted = !width || Math.abs(camera.zoom - fitZoom) < 0.001;
   width = box.width;
   height = box.height;
   canvas.width = Math.round(width * pixelRatio());
   canvas.height = Math.round(height * pixelRatio());
-  // A phone's map is always laid out wide, so that it fills the screen from side to side
-  const nowWide = width >= height || width < 600;
+  const nowWide = width * 1.15 >= height;
   if (nowWide !== wide) {
     wide = nowWide;
     resetMap();
@@ -642,15 +645,12 @@ function tapWithFinger(px: number, py: number) {
     }
   }
   if (sector < 0) return;
-  // On the overview this also lists the sector's companies in the panel
-  if (isPhone() && state.view.type === 'home') goHome(sector);
-  else
-    flyTo(
-      frame(
-        graph.companies.filter((c) => c.sector === sector),
-        fitZoom * 5,
-      ),
-    );
+  flyTo(
+    frame(
+      graph.companies.filter((c) => c.sector === sector),
+      fitZoom * 5,
+    ),
+  );
 }
 
 /** Show where companies are on the map while their names are pointed at in the panel */
@@ -734,7 +734,7 @@ function listen() {
       middle = between;
       spread = distance;
       moved = 99;
-    } else if (moved > slack(e) && (e.pointerType === 'mouse' || isZoomedIn() || !isPhone())) {
+    } else if (moved > slack(e) && (e.pointerType === 'mouse' || isZoomedIn() || !isPhone.matches)) {
       canvas.classList.add('drag');
       camera.x -= (now[0] - before[0]) / camera.zoom;
       camera.y -= (now[1] - before[1]) / camera.zoom;
@@ -747,7 +747,7 @@ function listen() {
     if (touches.size) return;
     canvas.classList.remove('drag');
     // Back at full size, the map settles into the middle again
-    if (e.pointerType !== 'mouse' && isPhone() && !isZoomedIn()) flyTo(fitAll());
+    if (e.pointerType !== 'mouse' && isPhone.matches && !isZoomedIn()) flyTo(fitAll());
     if (e.type !== 'pointerup' || moved > slack(e)) return;
     if (e.pointerType !== 'mouse') return tapWithFinger(...at(e));
     const c = nearest(...at(e), 8);
@@ -777,10 +777,7 @@ function listen() {
     if (target) zoomAt(toX(target.x), toY(target.y), 1.5);
   });
   $('zout').addEventListener('click', () => zoomAt(width / 2, height / 2, 1 / 1.5));
-  $('fit').addEventListener('click', () => {
-    if (isPhone() && state.view.type === 'home') goHome(NONE);
-    else flyTo(fitAll());
-  });
+  $('fit').addEventListener('click', () => flyTo(fitAll()));
 }
 
 /** Read the page's colours and font again, then redraw */

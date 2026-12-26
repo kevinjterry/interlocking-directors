@@ -1,8 +1,8 @@
 // The sources page: everything the site is built from, with links to the original publishers.
 import './fonts.ts';
 import './style.css';
-import { edgarUrl, loadFile, reportUrl } from './data.ts';
-import { $, el, externalLink, readable } from './dom.ts';
+import { edgarUrl, loadFile, REPOSITORY, reportUrl } from './data.ts';
+import { $, el, externalLink, longDate, readable } from './dom.ts';
 
 const INTRO: Record<string, string> = {
   'Company lists':
@@ -46,7 +46,11 @@ async function start() {
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
   $('sources').append(
-    el('p', {}, 'Found a mistake? ', externalLink(reportUrl('sources or data'), 'Report an error'), '.'),
+    el(
+      'p',
+      {},
+      `Last updated ${longDate(file.asOf)}. Boards change often, so some seats may have changed since.`,
+    ),
     ...sections,
     el(
       'section',
@@ -62,6 +66,16 @@ async function start() {
         { class: 'columns' },
         ...boards.map((b) => el('li', {}, externalLink(b.url, b.name), el('small', {}, readable(b.asOf)))),
       ),
+    ),
+  );
+  $('sources').append(
+    el(
+      'footer',
+      {},
+      'Open source under the MIT license · ',
+      externalLink(REPOSITORY, 'View on GitHub'),
+      ' · ',
+      externalLink(reportUrl('sources or data'), 'Report an error'),
     ),
   );
   // The sections didn't exist when the browser first looked for the linked entry

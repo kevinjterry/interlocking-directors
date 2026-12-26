@@ -1,6 +1,17 @@
 // The panel beside the map: overview, company, person and "connect two companies".
-import { edgarUrl, reportUrl, SECTORS, type Company, type Link, type Person, type Seat } from './data.ts';
-import { $, el, externalLink, number, listNames, percent, plural, readable, isTouch } from './dom.ts';
+import { edgarUrl, RANKED, reportUrl, type Company, type Link } from './data.ts';
+import {
+  $,
+  el,
+  longDate,
+  externalLink,
+  number,
+  listNames,
+  percent,
+  plural,
+  readable,
+  isPhone,
+} from './dom.ts';
 import {
   DEFENSE,
   EXECUTIVE,
@@ -14,6 +25,23 @@ import {
   SAME_INDUSTRY,
 } from './graph.ts';
 import { pointAt } from './map.ts';
+import {
+  backLink,
+  boardsOf,
+  button,
+  companyRow,
+  heading,
+  jobTitle,
+  joinParts,
+  list,
+  listed,
+  listedWhen,
+  placed,
+  places,
+  role,
+  type Content,
+} from './parts.ts';
+import { groupScreen, startScreen, web } from './phone.ts';
 import { rippleControls } from './ripple.ts';
 import { searchBox } from './search.ts';
 import {
@@ -22,7 +50,6 @@ import {
   companyKey,
   connectRandomPair,
   go,
-  goHome,
   pathHash,
   personHash,
   rippleHash,
@@ -30,53 +57,7 @@ import {
   type View,
 } from './state.ts';
 
-type Content = Array<Node | string | null | false>;
-
-const listed = (c: Company) => {
-  if (graph.list === 'top') return `#${c.valueRank} by market value`;
-  return c.fortuneRank && graph.list !== 'sp' ? `Fortune #${c.fortuneRank}` : '';
-};
-const joinParts = (...parts: string[]) => parts.filter(Boolean).join(' · ');
-/** Some filings give titles in capitals */
-const jobTitle = (s: Seat) =>
-  s.title.replace(/[A-Z]{4,}/g, (word) => word[0] + word.slice(1).toLowerCase()) ||
-  (s.executive ? 'Executive' : '');
-const role = (s: Seat) =>
-  joinParts(
-    jobTitle(s),
-    s.leaving ? 'Leaving soon' : '',
-    s.notInVote ? 'From filings, not vote results' : '',
-    s.unconfirmed ? 'From an older or unconfirmed list' : '',
-  );
-
-const list = (items: Array<Node | Node[]>) =>
-  el('ul', { class: 'list' }, ...items.map((item) => el('li', {}, ...[item].flat())));
-const button = (text: string, on: () => void, attributes = {}) =>
-  el('button', { class: 'btn', on, ...attributes }, text);
-const backLink = (text = 'Overview', on = () => goHome()) => el('button', { class: 'back', on }, text);
-const heading = (text: string) => el('h2', { tabindex: -1 }, text);
 const boardUrl = (c: Company) => state.boards.ownSource.get(c)?.url || edgarUrl(c.cik);
-
-/** The companies each name in the panel stands for, so pointing at it can show them on the map */
-const places = new WeakMap<Element, Company[]>();
-function placed<T extends Element>(node: T, companies: Company[]): T {
-  places.set(node, companies);
-  return node;
-}
-const boardsOf = (p: Person) => p.seats.map((s) => s.company);
-
-function companyRow(c: Company, detail = joinParts(c.ticker, listed(c), SECTORS[c.sector]), count?: number) {
-  return placed(
-    el(
-      'button',
-      { class: 'row', on: () => choose(c) },
-      el('i', { class: 'dot', sector: c.sector }),
-      el('span', {}, c.name, el('small', {}, detail)),
-      count === undefined ? null : el('em', {}, String(count)),
-    ),
-    [c],
-  );
-}
 
 function sourceLine(c: Company): Content {
   const own = state.boards.ownSource.get(c);
@@ -106,7 +87,7 @@ function companyPanel(c: Company): Content {
   return [
     backLink(),
     heading(c.name),
-    el('p', {}, joinParts(c.ticker, listed(c), c.industry, c.hq)),
+    el('p', {}, joinParts(c.ticker, listedWhen(c), c.industry, c.hq)),
     c.coverage === 'partial' &&
       el(
         'p',
@@ -114,7 +95,9 @@ function companyPanel(c: Company): Content {
         'This company doesn’t publish an up-to-date list we could confirm, so names may be missing or out of date.',
       ),
     el('p', {}, connections),
-    c.armsRank > 0 && el('p', {}, `Defense contractor: #${c.armsRank} in the world by arms sales`),
+    isPhone.matches && c.links.size > 0 && web(c),
+    c.armsRank > 0 &&
+      el('p', {}, `Defense contractor: #${c.armsRank} in the world by ${RANKED.arms} arms sales`),
     c.links.size > 0 && button('Connect to another', () => go('connect-' + companyKey(c))),
     c.links.size > 0 && button('See its ripple', () => go(rippleHash(c))),
     seats.length > 0 &&
@@ -216,7 +199,8 @@ function connectPanel({ from }: Extract<View, { type: 'connect' }>): Content {
     el(
       'p',
       {},
-      'Find the shortest chain of shared directors between them. Search, or pick companies on the map.',
+      'Find the shortest chain of shared directors between them.' +
+        (isPhone.matches ? '' : ' Search, or pick companies on the map.'),
     ),
     ...companyBoxes(from, null),
     button('Surprise me', connectRandomPair),
@@ -277,7 +261,7 @@ function pathPanel({ from, to, route, routes, index }: Extract<View, { type: 'pa
   }
   const degrees = route.length - 1;
   const showAnother = () => {
-    history.replaceState(null, '', '#' + pathHash(from, to, (index + 1) % routes.total));
+    history.replaceState(history.state, '', '#' + pathHash(from, to, (index + 1) % routes.total));
     dispatchEvent(new HashChangeEvent('hashchange'));
     $('another').focus({ preventScroll: true });
   };
@@ -332,6 +316,7 @@ function executiveOverview(): Content {
     .sort((a, b) => a.seat.person.name.localeCompare(b.seat.person.name));
   const people = new Set(seats.map((s) => s.seat.person)).size;
   return [
+    isPhone.matches && backLink(),
     el('h2', {}, `${percent(links.length, graph.links.length)} of links involve an executive`),
     el(
       'p',
@@ -380,6 +365,7 @@ function sameIndustryOverview(): Content {
   for (const l of links) industries.set(l.a.field, [...(industries.get(l.a.field) ?? []), l]);
   const ordered = [...industries].sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
   return [
+    isPhone.matches && backLink(),
     el(
       'h2',
       {},
@@ -423,7 +409,7 @@ function sameIndustryOverview(): Content {
 }
 
 function overview(): Content {
-  const { group, tab, boards } = state;
+  const { group, tab } = state;
   const { list: listKey, main } = graph;
   const all = group === NONE;
   const shown = graph.ranked.filter((c) => all || inGroup(c, group));
@@ -446,7 +432,6 @@ function overview(): Content {
       },
       { 'aria-pressed': tab === key },
     );
-  const missing = graph.companies.filter((c) => c.coverage === 'none').map((c) => c.name);
   return [
     el('h2', {}, title),
     el(
@@ -470,10 +455,7 @@ function overview(): Content {
     el(
       'p',
       {},
-      'Bigger squares have more links, and sit nearer the middle of their sector. ' +
-        (isTouch.matches && innerWidth < 600
-          ? 'Tap a sector to zoom in, then a company to see its board.'
-          : 'Click one to see its board.'),
+      'Bigger squares have more links, and sit nearer the middle of their sector. Click one to see its board.',
     ),
     el('div', { class: 'tabs' }, tabButton('companies', 'Companies'), tabButton('people', 'People')),
     el(
@@ -498,19 +480,28 @@ function overview(): Content {
             ),
           ),
         ),
+    ...aboutData(),
+  ];
+}
+
+export function aboutData(): Content {
+  const { boards } = state;
+  const { list: listKey } = graph;
+  const missing = graph.companies.filter((c) => c.coverage === 'none').map((c) => c.name);
+  return [
     el('h3', {}, 'About the data'),
     el(
       'p',
       {},
-      `Boards as of ${new Date(boards.asOf + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, compiled from SEC filings: annual meeting votes, insider filings, proxy statements and board change notices. Mutual insurers, co-ops and private companies don’t file these, so their boards come from their own websites and reports. A few seats may be wrong or missing. Only boards on the chosen list count.`,
+      `Boards as of ${longDate(boards.asOf)}, compiled from SEC filings: annual meeting votes, insider filings, proxy statements and board change notices. Mutual insurers, co-ops and private companies don’t file these, so their boards come from their own websites and reports. A few seats may be wrong or missing. Only boards on the chosen list count.`,
     ),
     (listKey === 'top' || listKey === 'all') &&
-      el('p', {}, 'Market values are from December 26, 2026 and change daily.'),
+      el('p', {}, `Market values are from ${RANKED.value} and change daily.`),
     (listKey === 'f' || listKey === 'all') &&
       el(
         'p',
         {},
-        `Fortune 500 ranks are from the June 2026 list. ${listNames(boards.notCovered)} are left out because they have stopped filing since then. Boards for ${listNames(missing)} aren’t available.`,
+        `Fortune 500 ranks are from the ${RANKED.fortuneMonth} list. ${listNames(boards.notCovered)} are left out because they have stopped filing since then. Boards for ${listNames(missing)} aren’t available.`,
       ),
     el('p', {}, el('a', { href: './sources.html' }, 'See every source')),
   ];
@@ -533,7 +524,11 @@ export function renderPanel() {
                 ? executiveOverview()
                 : group === SAME_INDUSTRY
                   ? sameIndustryOverview()
-                  : overview();
+                  : !isPhone.matches
+                    ? overview()
+                    : group === NONE
+                      ? startScreen()
+                      : groupScreen(group);
   const panel = $('panel');
   panel.scrollTop = 0;
   panel.replaceChildren(...content.filter((c): c is Node | string => !!c));

@@ -175,9 +175,19 @@ export function readBoards(file: BoardFile): Boards {
 export const edgarUrl = (cik: number) =>
   `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=&dateb=&owner=exclude&count=40`;
 
+/** When each ranking is from. Update these with the lists. */
+export const RANKED = {
+  fortune: '2026',
+  fortuneMonth: 'June 2026',
+  value: 'December 26, 2026',
+  arms: '2025',
+};
+
+export const REPOSITORY = 'https://github.com/kevinjterry/interlocking-directors';
 /** Opens a new GitHub issue, already titled */
 export const reportUrl = (subject: string) =>
-  'https://github.com/kevinjterry/interlocking-directors/issues/new?' +
+  REPOSITORY +
+  '/issues/new?' +
   new URLSearchParams({
     title: `Correction: ${subject}`,
     body: 'What’s wrong:\n\nLink to a filing or company page that shows it:\n',
