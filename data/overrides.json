@@ -1,0 +1,1281 @@
+{
+ "_about": "Manual decisions, made by reading the filings. 'match' words must all appear in the person's name.",
+ "departed": [
+  {
+   "ticker": "ABBV",
+   "match": "Davis",
+   "date": "2026-11-02"
+  },
+  {
+   "ticker": "AMD",
+   "match": "Householder",
+   "date": "2026-08-19"
+  },
+  {
+   "ticker": "A",
+   "match": "Scangos",
+   "date": "2026-12-01"
+  },
+  {
+   "ticker": "A",
+   "match": "Koh",
+   "date": "2026-09-04"
+  },
+  {
+   "ticker": "ALGN",
+   "match": "Saia",
+   "date": "2026-09-23"
+  },
+  {
+   "ticker": "AXP",
+   "match": "Angelakis",
+   "date": "2026-12-02"
+  },
+  {
+   "ticker": "AIG",
+   "match": "Zaffino",
+   "date": "2026-09-15"
+  },
+  {
+   "ticker": "AME",
+   "match": "McClain",
+   "date": "2026-11-06"
+  },
+  {
+   "ticker": "ACGL",
+   "match": "Kilcoyne",
+   "date": "2026-10-26"
+  },
+  {
+   "ticker": "AXON",
+   "match": "Kalinowski",
+   "date": "2026-11-19"
+  },
+  {
+   "ticker": "BDX",
+   "match": "Fraser",
+   "date": "2026-02-09"
+  },
+  {
+   "ticker": "BRO",
+   "match": "Masojada",
+   "date": "2026-10-21"
+  },
+  {
+   "ticker": "COR",
+   "match": "Kim",
+   "date": "2026-08-13"
+  },
+  {
+   "ticker": "CNC",
+   "match": "Burdick",
+   "date": "2026-07-28"
+  },
+  {
+   "ticker": "CHTR",
+   "match": "Wargo",
+   "date": "2026-08-20"
+  },
+  {
+   "ticker": "CHTR",
+   "match": "Patterson",
+   "date": "2026-08-20"
+  },
+  {
+   "ticker": "CHTR",
+   "match": "Markley",
+   "date": "2026-08-20"
+  },
+  {
+   "ticker": "CEG",
+   "match": "Lawless",
+   "date": "2026-08-04"
+  },
+  {
+   "ticker": "COO",
+   "match": "White",
+   "date": "2026-10-27"
+  },
+  {
+   "ticker": "COST",
+   "match": "Foulkes",
+   "date": "2026-11-07"
+  },
+  {
+   "ticker": "CVS",
+   "match": "Robbins",
+   "date": "2026-08-13"
+  },
+  {
+   "ticker": "DHR",
+   "match": "Blair",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "FANG",
+   "match": "Robertson",
+   "date": "2026-09-30"
+  },
+  {
+   "ticker": "FANG",
+   "match": "Holderness",
+   "date": "2026-09-29"
+  },
+  {
+   "ticker": "DG",
+   "match": "McGuire",
+   "date": "2026-12-03"
+  },
+  {
+   "ticker": "DPZ",
+   "match": "Lopez",
+   "date": "2026-10-07"
+  },
+  {
+   "ticker": "DTE",
+   "match": "Thomas",
+   "date": "2026-09-03"
+  },
+  {
+   "ticker": "GL",
+   "match": "Rodriguez",
+   "date": "2026-08-04"
+  },
+  {
+   "ticker": "HSY",
+   "match": "Singleton",
+   "date": "2026-12-09"
+  },
+  {
+   "ticker": "HON",
+   "match": "Evanko",
+   "date": "2026-06-15"
+  },
+  {
+   "ticker": "IEX",
+   "match": "Watts",
+   "date": "2026-08-13"
+  },
+  {
+   "ticker": "PODD",
+   "match": "Scannell",
+   "date": "2026-09-03"
+  },
+  {
+   "ticker": "IFF",
+   "match": "Mulligan",
+   "date": "2026-12-21"
+  },
+  {
+   "ticker": "IFF",
+   "match": "Icahn",
+   "date": "2026-12-21"
+  },
+  {
+   "ticker": "IP",
+   "match": "Robbie",
+   "date": "2026-11-25"
+  },
+  {
+   "ticker": "J",
+   "match": "Bryant",
+   "date": "2026-04-26"
+  },
+  {
+   "ticker": "KEYS",
+   "match": "Dockendorff",
+   "date": "2026-12-18"
+  },
+  {
+   "ticker": "KMB",
+   "match": "Ramirez",
+   "date": "2026-11-02"
+  },
+  {
+   "ticker": "KMB",
+   "match": "Quarles",
+   "date": "2026-11-02"
+  },
+  {
+   "ticker": "KMB",
+   "match": "Jemison",
+   "date": "2026-11-02"
+  },
+  {
+   "ticker": "MKC",
+   "match": "Bramman",
+   "date": "2026-11-30"
+  },
+  {
+   "ticker": "MCO",
+   "match": "Bermudez",
+   "date": "2026-10-12"
+  },
+  {
+   "ticker": "MNST",
+   "match": "Hall Mark",
+   "date": "2026-08-01"
+  },
+  {
+   "ticker": "NFLX",
+   "match": "Sweeney",
+   "date": "2026-07-26"
+  },
+  {
+   "ticker": "NKE",
+   "match": "Gil",
+   "date": "2026-11-19"
+  },
+  {
+   "ticker": "OKTA",
+   "match": "Choi",
+   "date": "2026-09-14"
+  },
+  {
+   "ticker": "ODFL",
+   "match": "Kasarda",
+   "date": "2026-09-22"
+  },
+  {
+   "ticker": "RKT",
+   "match": "Emerson",
+   "date": "2026-11-06"
+  },
+  {
+   "ticker": "ROST",
+   "match": "Garrett",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "SWKS",
+   "match": "Beebe",
+   "date": "2026-10-05"
+  },
+  {
+   "ticker": "SMCI",
+   "match": "Lin",
+   "date": "2026-10-09"
+  },
+  {
+   "ticker": "TMUS",
+   "match": "Sievert",
+   "date": "2026-11-01"
+  },
+  {
+   "ticker": "TDY",
+   "match": "Dahlberg",
+   "date": "2026-04-22"
+  },
+  {
+   "ticker": "UPS",
+   "match": "Warsh",
+   "date": "2026-05-13"
+  },
+  {
+   "ticker": "UPS",
+   "match": "Boratto",
+   "date": "2026-06-13"
+  },
+  {
+   "ticker": "VTRS",
+   "match": "Cornwell",
+   "date": "2026-12-01"
+  },
+  {
+   "ticker": "VMRK",
+   "match": "Shapiro",
+   "date": "2026-08-17"
+  },
+  {
+   "ticker": "VMRK",
+   "match": "Huque",
+   "date": "2026-08-17"
+  },
+  {
+   "ticker": "VMRK",
+   "match": "Parrell",
+   "date": "2026-08-17"
+  },
+  {
+   "ticker": "VYLR",
+   "match": "Johnson David",
+   "date": "2026-10-07"
+  },
+  {
+   "ticker": "VYLR",
+   "match": "Johnson Jennifer",
+   "date": "2026-10-07"
+  },
+  {
+   "ticker": "WST",
+   "match": "Green",
+   "date": "2026-08-31"
+  },
+  {
+   "ticker": "MO",
+   "match": "Gifford",
+   "date": "2026-05-14"
+  },
+  {
+   "ticker": "FNMA",
+   "match": "Malik",
+   "date": "2026-10-30"
+  },
+  {
+   "ticker": "M",
+   "match": "Varga",
+   "date": "2026-12-11"
+  },
+  {
+   "ticker": "CLF",
+   "match": "Baldwin",
+   "date": "2026-11-28"
+  },
+  {
+   "ticker": "GT",
+   "match": "Stewart",
+   "date": "2026-11-09"
+  },
+  {
+   "ticker": "CTVA",
+   "match": "Preete",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "CTVA",
+   "match": "Lutz",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "CTVA",
+   "match": "Grimes",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "CTVA",
+   "match": "Magro",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "KSS",
+   "match": "Schlifske",
+   "date": "2026-07-28"
+  },
+  {
+   "ticker": "LKQ",
+   "match": "Jude",
+   "date": "2026-10-23"
+  },
+  {
+   "ticker": "CNXC",
+   "match": "Ogut",
+   "date": "2026-05-01"
+  },
+  {
+   "ticker": "JBLU",
+   "match": "Lynn",
+   "date": "2026-08-24"
+  },
+  {
+   "ticker": "JBLU",
+   "match": "Miller",
+   "date": "2026-08-24"
+  },
+  {
+   "ticker": "REZI",
+   "match": "Hostetler",
+   "date": "2026-08-03"
+  },
+  {
+   "ticker": "REZI",
+   "match": "Sleeper",
+   "date": "2026-08-03"
+  },
+  {
+   "ticker": "REZI",
+   "match": "Geldmacher",
+   "date": "2026-08-03"
+  },
+  {
+   "ticker": "HTZ",
+   "match": "Dougherty",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "HTZ",
+   "match": "Blake",
+   "date": "2026-10-01"
+  },
+  {
+   "ticker": "Graybar Electric",
+   "match": "Desousa",
+   "date": "2026-04-28"
+  },
+  {
+   "ticker": "CZR",
+   "match": "Lynn",
+   "date": "2026-09-16"
+  },
+  {
+   "ticker": "CZR",
+   "match": "Papapostolou",
+   "date": "2026-09-16"
+  },
+  {
+   "ticker": "CZR",
+   "match": "Mather",
+   "date": "2026-07-06"
+  },
+  {
+   "ticker": "ACCH",
+   "match": "Pesicka",
+   "date": "2026-09-30"
+  },
+  {
+   "ticker": "SPCX",
+   "match": "Harrison",
+   "date": "2026-11-04"
+  },
+  {
+   "ticker": "AVAV",
+   "match": "Burbage",
+   "date": "2026-09-24"
+  },
+  {
+   "ticker": "AVAV",
+   "match": "Page",
+   "date": "2026-09-24"
+  },
+  {
+   "ticker": "VVX",
+   "match": "Waechter",
+   "date": "2026-05-07"
+  },
+  {
+   "ticker": "TTMI",
+   "match": "Mayer",
+   "date": "2026-05-07"
+  },
+  {
+   "ticker": "EL",
+   "match": "Barshefsky",
+   "date": "2026-11-20"
+  },
+  {
+   "ticker": "EL",
+   "match": "Hyman",
+   "date": "2026-11-16"
+  },
+  {
+   "ticker": "TTMI",
+   "match": "Edman",
+   "date": "2026-05-07"
+  },
+  {
+   "ticker": "FISV",
+   "match": "Lyons",
+   "date": "2026-06-12"
+  }
+ ],
+ "leaving": [
+  {
+   "ticker": "ALGN",
+   "match": "Larkin",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "ADM",
+   "match": "Schlitz",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "BX",
+   "match": "Baratta",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "CI",
+   "match": "Zarcone",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "CRH",
+   "match": "Platt",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "ERIE",
+   "match": "Hudson",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "IP",
+   "match": "Sullivan",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "IP",
+   "match": "Dorduncu",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "MRK",
+   "match": "Lavizzo",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "NDAQ",
+   "match": "Spaht",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "PPG",
+   "match": "Smith Cathy",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "TXT",
+   "match": "Donnelly",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "TFC",
+   "match": "Boyer",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "VMC",
+   "match": "Hill",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "PCAR",
+   "match": "Feight",
+   "date": "2027-03-01"
+  },
+  {
+   "ticker": "ALLE",
+   "match": "Haughey",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "AMT",
+   "match": "Reeve",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "ATO",
+   "match": "Cocklin",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "COO",
+   "match": "Carbone",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "COO",
+   "match": "Weiss",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "COO",
+   "match": "Jay",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "DHR",
+   "match": "Spoon",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "DE",
+   "match": "Stockton",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "DPZ",
+   "match": "Brandon",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "FISV",
+   "match": "Castro",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "GL",
+   "match": "Svoboda",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "HRL",
+   "match": "Smith Sally",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "JCI",
+   "match": "Blackwell",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "MRK",
+   "match": "Glocer",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "MU",
+   "match": "Haynesworth",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "RVTY",
+   "match": "Vounatsos",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "TEL",
+   "match": "Jeffrey",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "DIS",
+   "match": "Lagomasino",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "TFC",
+   "match": "Banner",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "WMB",
+   "match": "Creel",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "MDLN",
+   "match": "Baratta",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "MAN",
+   "match": "Prising",
+   "date": "2027-12-31"
+  },
+  {
+   "ticker": "LKQ",
+   "match": "Metcalf",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "GPK",
+   "match": "Brlas",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "SIRI",
+   "match": "Witz",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "POST",
+   "match": "Skarie",
+   "date": "2027-01-15"
+  },
+  {
+   "ticker": "SON",
+   "match": "Coker",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "KBR",
+   "match": "Masiello",
+   "date": "planned spin-off"
+  },
+  {
+   "ticker": "KBR",
+   "match": "Etta",
+   "date": "planned spin-off"
+  },
+  {
+   "ticker": "KBR",
+   "match": "Dugle",
+   "date": "planned spin-off"
+  },
+  {
+   "ticker": "BWXT",
+   "match": "Bertsch",
+   "date": "2027 annual meeting"
+  },
+  {
+   "ticker": "SON",
+   "match": "Coker",
+   "date": "2026-12-31"
+  },
+  {
+   "ticker": "WM",
+   "match": "Fish",
+   "date": "2027-01-04"
+  }
+ ],
+ "keep": [
+  {
+   "ticker": "LNT",
+   "match": "Barton",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "ACGL",
+   "match": "Papadopoulo",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "EVRG",
+   "match": "Campbell",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "GEV",
+   "match": "Strazik",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "IDXX",
+   "match": "Mazelsky",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "LII",
+   "match": "Maskara",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "MAS",
+   "match": "Nudi",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "ROIV",
+   "match": "Gline",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "ROIV",
+   "match": "Sukhatme",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "CRM",
+   "match": "Benioff",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "CRM",
+   "match": "Morfit",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "SBAC",
+   "match": "Cavanagh",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "TWLO",
+   "match": "Shipchandler",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "VMC",
+   "match": "Hostetler",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "VMC",
+   "match": "Obrien",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "P",
+   "match": "Dietzen",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "CRWD",
+   "match": "Davis",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "LLY",
+   "match": "Jackson",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "LLY",
+   "match": "Johnson",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "LLY",
+   "match": "Baicker",
+   "note": "Continuing director in latest proxy statement"
+  },
+  {
+   "ticker": "FDXF",
+   "match": "King",
+   "note": "Appointed at spin-off (8-K 2026-06-01)"
+  },
+  {
+   "ticker": "FDXF",
+   "match": "Martin",
+   "note": "Appointed at spin-off (8-K 2026-06-01)"
+  },
+  {
+   "ticker": "HONA",
+   "match": "Ayer",
+   "note": "Appointed at spin-off (8-K 2026-06-29)"
+  },
+  {
+   "ticker": "HONA",
+   "match": "Flint",
+   "note": "Appointed at spin-off (8-K 2026-06-29)"
+  },
+  {
+   "ticker": "HONA",
+   "match": "Davis",
+   "note": "Appointed at spin-off (8-K 2026-06-29)"
+  },
+  {
+   "ticker": "TSLA",
+   "match": "Gebbia",
+   "note": "Elected 2025-11-06, three-year term"
+  },
+  {
+   "ticker": "CB",
+   "match": "Greenberg",
+   "note": "Elected 2026-05 (8-K item 5.1)"
+  },
+  {
+   "ticker": "NXPI",
+   "match": "Sotomayor",
+   "note": "Re-appointed 2026-06-10 (8-K)"
+  },
+  {
+   "ticker": "PFG",
+   "match": "Strable",
+   "note": "Chair, President and CEO per Form 4"
+  },
+  {
+   "ticker": "XYZ",
+   "match": "Dorsey",
+   "note": "Block Head and Chair; continuing director"
+  },
+  {
+   "ticker": "XYZ",
+   "match": "Deighton",
+   "note": "Current director in 2026 proxy; no departure reported"
+  },
+  {
+   "ticker": "XYZ",
+   "match": "Garutti",
+   "note": "Current director in 2026 proxy; no departure reported"
+  },
+  {
+   "ticker": "HWM",
+   "match": "Plant",
+   "note": "Elected 2026-05 (8-K)"
+  },
+  {
+   "ticker": "OTIS",
+   "match": "Marks",
+   "note": "Elected 2026-05 (8-K)"
+  },
+  {
+   "ticker": "VYLR",
+   "match": "Magro",
+   "note": "Appointed 2026-10 (8-K)"
+  },
+  {
+   "ticker": "ET",
+   "match": "Long",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "ET",
+   "match": "McCrea",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "match": "Bay",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "PAGP",
+   "match": "Armstrong",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "GLP",
+   "match": "Jalkut",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "LPLA",
+   "match": "Glavin",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "LPLA",
+   "match": "Steinmeier",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "MKL",
+   "match": "Harris",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "MKL",
+   "match": "Markel",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "MKL",
+   "match": "Gayner",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BLDR",
+   "match": "Alexander",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BLDR",
+   "match": "Milgrim",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BLDR",
+   "match": "Rush",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BLDR",
+   "match": "Jackson",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "KD",
+   "match": "Schroeter",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "KD",
+   "match": "Shirley",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "KD",
+   "match": "Caruso",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "KD",
+   "match": "Hester",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BURL",
+   "match": "McNamara",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BURL",
+   "match": "Rodriguez",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BURL",
+   "match": "Goodwin",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "WLK",
+   "match": "Graff",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "WLK",
+   "match": "Northcutt",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "WLK",
+   "match": "Sabat",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "WLK",
+   "match": "McCollum",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "WLK",
+   "match": "Patel",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "GPK",
+   "match": "Rietbroek",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "GPK",
+   "match": "Hagemann",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "GPK",
+   "match": "Aghili",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "GPK",
+   "match": "Wentworth",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "SIRI",
+   "match": "Zaslav",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "SIRI",
+   "match": "Rapino",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "SIRI",
+   "match": "Maffei",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "SIRI",
+   "match": "Stephenson",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CMC",
+   "match": "McCullough",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CNM",
+   "match": "Witkowski",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CCK",
+   "match": "Donahue",
+   "note": "Continuing director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "TSLA",
+   "match": "Murdoch",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "TSLA",
+   "match": "Ehrenpreis",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "TSLA",
+   "match": "Hartung",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "TSLA",
+   "match": "Wilson-Thompson",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "JBL",
+   "match": "Edman",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "JBL",
+   "match": "Skillern",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "COHR",
+   "match": "Pagliuca",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "GNRC",
+   "match": "Nguyen",
+   "note": "Continuing director in 2026 proxy statement"
+  },
+  {
+   "ticker": "SPCX",
+   "match": "Musk",
+   "note": "Director since before the June 2026 listing; no departure notice"
+  },
+  {
+   "ticker": "SPCX",
+   "match": "Shotwell",
+   "note": "Director since before the June 2026 listing; no departure notice"
+  }
+ ],
+ "trustees": {
+  "72741": [
+   "Cleveland",
+   "Forry",
+   "Jones Gregory",
+   "Keane",
+   "Kim",
+   "Long",
+   "Mudge",
+   "Nolan",
+   "Nova",
+   "Williams"
+  ]
+ },
+ "trustees_note": "Eversource board members are trustees, so they are not flagged as directors; list from the 2026 proxy statement.",
+ "ignore_nominees": {
+  "947484": "Vote table lists subsidiary directors, not the parent company's board.",
+  "11544": "Only unmatched row is W. Robert Berkley, Jr., already listed.",
+  "1397911": "Nominee name misspelled in the filing (Glavin)"
+ },
+ "add": [
+  {
+   "ticker": "BX",
+   "name": "Stephen A. Schwarzman",
+   "note": "Chairman and CEO; no recent insider filings"
+  },
+  {
+   "ticker": "SYY",
+   "name": "Bradley Fried",
+   "note": "Appointed at merger closing, Sysco Holdings 8-K 2026-12-16"
+  },
+  {
+   "ticker": "SYY",
+   "name": "Stanley Fleishman",
+   "note": "Appointed at merger closing, Sysco Holdings 8-K 2026-12-16"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Christian Cook",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Bryan Kelln",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Mary Ann Sigler",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Eric Worley",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Jacob Kotzubei",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Matthew Louie",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "PAGP",
+   "name": "Harry N. Pefanis",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Fahim Ahmed",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Michael Chang",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Mathieu Bigand",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "David Leland",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Lisa Sibenac",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BTSG",
+   "name": "Max Lin",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BTSG",
+   "name": "Johnny Kim",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "BTSG",
+   "name": "Hunter Craig",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "FNMA",
+   "name": "Clinton C. Jones III",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "FNMA",
+   "name": "Manuel Sánchez Rodríguez",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "FNMA",
+   "name": "Scott D. Stowell",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "ACCH",
+   "name": "David F. Grams Jr.",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "ACCH",
+   "name": "Neal P. Goldman",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "LKQ",
+   "name": "Salvatore A. Abbate",
+   "note": "Named as director in latest proxy statement or annual report"
+  },
+  {
+   "ticker": "LNT",
+   "name": "Thomas O'Toole",
+   "note": "Continuing director in 2026 proxy statement (term to 2027)"
+  }
+ ]
+}

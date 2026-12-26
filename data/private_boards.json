@@ -1,0 +1,1738 @@
+[
+ {
+  "company": "State Farm Insurance",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.statefarm.com/about-us/company-overview/company-profile/leadership-team/our-board-of-directors",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "Keith Block",
+    "executive": false
+   },
+   {
+    "name": "Charles K. Bobrinskoy",
+    "executive": false
+   },
+   {
+    "name": "Jon Farney",
+    "executive": true
+   },
+   {
+    "name": "Kate Gebo",
+    "executive": false,
+    "person": 1724931
+   },
+   {
+    "name": "Cary Grace",
+    "executive": false
+   },
+   {
+    "name": "James Hackett",
+    "executive": false
+   },
+   {
+    "name": "W. H. Knight Jr.",
+    "executive": false
+   },
+   {
+    "name": "Richard J. Kramer",
+    "executive": false,
+    "person": 1201067
+   },
+   {
+    "name": "Vicki A. O'Meara",
+    "executive": false
+   },
+   {
+    "name": "Gary L. Perlin",
+    "executive": false
+   },
+   {
+    "name": "Steven C. Williams",
+    "executive": false,
+    "person": 1772618
+   },
+   {
+    "name": "Kenneth J. Worzel",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "New York Life Insurance",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.newyorklife.com/about/corporate-governance/board-of-directors",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "Craig L. DeSanto",
+    "executive": true
+   },
+   {
+    "name": "Claire L. Babineaux-Fontenot",
+    "executive": false,
+    "person": 1736637
+   },
+   {
+    "name": "Robert B. Carter",
+    "executive": false,
+    "person": 1197607
+   },
+   {
+    "name": "Ralph de la Vega",
+    "executive": false
+   },
+   {
+    "name": "Mark L. Feidler",
+    "executive": false,
+    "person": 1026941
+   },
+   {
+    "name": "Robert F. Friel",
+    "executive": false,
+    "person": 1224110
+   },
+   {
+    "name": "Howard M. Grosfield",
+    "executive": false,
+    "person": 1957990
+   },
+   {
+    "name": "Christopher D. Kastner",
+    "executive": false,
+    "person": 1569904
+   },
+   {
+    "name": "Donna H. Kinnaird",
+    "executive": false
+   },
+   {
+    "name": "Barbara G. Novick",
+    "executive": false,
+    "person": 1059222
+   },
+   {
+    "name": "Thomas C. Schievelbein",
+    "executive": false,
+    "person": 1216515
+   },
+   {
+    "name": "Paula A. Steiner",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Nationwide",
+  "coverage": "partial",
+  "basis": "unconfirmed list",
+  "source": "https://news.nationwide.com/michael-toelle-elected-nationwide-board-chair-jeffrey-zellers-concludes-term-after-years-of-distinguished-service/",
+  "asOf": "2026-05-07 (press release)",
+  "note": "INCOMPLETE. Nationwide has taken its board page down (it redirects to 'About us'), so no current full list was found. A Nationwide page dated by its footnote to April 2024 gave 16 members (seen in search results only). 'directors' holds only people supported by a post-2023 source: Toelle and Schurr (May 2026 release), Weaver (June 2024 article), and Walker (director on the archived July 2023 page,",
+  "directors": [
+   {
+    "name": "Michael Toelle",
+    "executive": false,
+    "person": 1265959
+   },
+   {
+    "name": "Dan Schurr",
+    "executive": false
+   },
+   {
+    "name": "Chris Weaver",
+    "executive": false
+   },
+   {
+    "name": "Kirt Walker",
+    "executive": true
+   }
+  ]
+ },
+ {
+  "company": "United Services Automobile Assn.",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.usaa.com/about/corporate/board/",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "David F. Melcher",
+    "executive": false
+   },
+   {
+    "name": "David C. Darnell",
+    "executive": false
+   },
+   {
+    "name": "Juan C. Andrade",
+    "executive": true
+   },
+   {
+    "name": "Craig A. Clapperton",
+    "executive": false
+   },
+   {
+    "name": "Brad L. Conner",
+    "executive": false
+   },
+   {
+    "name": "Bryan P. Fenton",
+    "executive": false
+   },
+   {
+    "name": "Malcolm D. Griggs",
+    "executive": false
+   },
+   {
+    "name": "Mary E. Landry",
+    "executive": false,
+    "person": 1743542
+   },
+   {
+    "name": "Darren W. McDew",
+    "executive": false,
+    "person": 1787479
+   },
+   {
+    "name": "Tracy B. McKibben",
+    "executive": false,
+    "person": 1584119
+   },
+   {
+    "name": "William F. Moran Jr.",
+    "executive": false
+   },
+   {
+    "name": "Gerald R. Murray",
+    "executive": false
+   },
+   {
+    "name": "Andrew J. Pinkes",
+    "executive": false
+   },
+   {
+    "name": "Robert Qutub",
+    "executive": false
+   },
+   {
+    "name": "Dona D. Young",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "TIAA",
+  "coverage": "partial",
+  "basis": "unconfirmed list",
+  "source": "https://www.prnewswire.com/news-releases/samuel-bright-named-to-tiaa-board-of-trustees-301542582.html",
+  "asOf": "2022 press releases",
+  "note": "INCOMPLETE. tiaa.org and sec.gov both refused automated access, so TIAA's June 2026 advisory vote brochure (14 nominees, all sitting trustees) and the FY2025 TIAA Real Estate Account 10-K could not be opened. 'directors' holds only the four trustees named on pages actually read, all 2022 appointment releases. The other ten are in unverifiedDirectors: they come from search-engine summaries of those",
+  "directors": [
+   {
+    "name": "Priya Abani",
+    "executive": false,
+    "person": 1893670
+   },
+   {
+    "name": "Samuel R. Bright",
+    "executive": false
+   },
+   {
+    "name": "James R. Chambers",
+    "executive": false
+   },
+   {
+    "name": "Gina L. Loften",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Liberty Mutual Insurance Group",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.libertymutualgroup.com/about-lm/investor-relations/our-company/board-directors",
+  "asOf": "undated; seen only as a search-engine summary",
+  "note": "",
+  "directors": [
+   {
+    "name": "Timothy M. Sweeney",
+    "executive": true
+   },
+   {
+    "name": "Jacqui Canney",
+    "executive": false,
+    "person": 1649609
+   },
+   {
+    "name": "Jeff Dailey",
+    "executive": false,
+    "person": 1278909
+   },
+   {
+    "name": "Joseph L. Hooley",
+    "executive": false,
+    "person": 1123847
+   },
+   {
+    "name": "Linda Mantia",
+    "executive": false
+   },
+   {
+    "name": "Nancy W. Quan",
+    "executive": false,
+    "person": 1760346
+   },
+   {
+    "name": "Angel A. Ruiz",
+    "executive": false
+   },
+   {
+    "name": "George Serafeim",
+    "executive": false
+   },
+   {
+    "name": "Martin P. Slark",
+    "executive": false,
+    "person": 1012930
+   },
+   {
+    "name": "Scott M. Sperling",
+    "executive": false,
+    "person": 1214212
+   },
+   {
+    "name": "Annette M. Verschuren",
+    "executive": false
+   },
+   {
+    "name": "Anne Waleski",
+    "executive": false
+   },
+   {
+    "name": "Gordon T. Watson",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Massachusetts Mutual Life Insurance",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.corporatereport.com/massmutual/2025/ar/governance/",
+  "asOf": "2025 annual report (updated to note April 8, 2026 retirements)",
+  "note": "",
+  "directors": [
+   {
+    "name": "Roger W. Crandall",
+    "executive": true,
+    "person": 1194961
+   },
+   {
+    "name": "Kathleen A. Corbet",
+    "executive": false
+   },
+   {
+    "name": "James H. DeGraffenreidt Jr.",
+    "executive": false
+   },
+   {
+    "name": "Isabella D. Goren",
+    "executive": false,
+    "person": 1497483
+   },
+   {
+    "name": "Bernard A. Harris Jr.",
+    "executive": false,
+    "person": 1337906
+   },
+   {
+    "name": "Michelle K. Lee",
+    "executive": false
+   },
+   {
+    "name": "Jeffrey M. Leiden",
+    "executive": false,
+    "person": 1242825
+   },
+   {
+    "name": "David H. Long",
+    "executive": false,
+    "person": 1501636
+   },
+   {
+    "name": "Michael T. Rollings",
+    "executive": false
+   },
+   {
+    "name": "Laura J. Sen",
+    "executive": false,
+    "person": 1192575
+   },
+   {
+    "name": "Amy M. Stepnowski",
+    "executive": false,
+    "person": 1820324
+   },
+   {
+    "name": "Lizanne Kindler",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Northwestern Mutual",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.northwesternmutual.com/leaders",
+  "asOf": "live page, read 2026-12-25; linked trustee bio PDFs coded 07/26",
+  "note": "",
+  "directors": [
+   {
+    "name": "Timothy J. Gerend",
+    "executive": true
+   },
+   {
+    "name": "Anne F. Ackerley",
+    "executive": false
+   },
+   {
+    "name": "Teresa M. Bitetti",
+    "executive": false
+   },
+   {
+    "name": "Nicholas E. Brathwaite",
+    "executive": false
+   },
+   {
+    "name": "Andrew T. Feldstein",
+    "executive": false,
+    "person": 1584585
+   },
+   {
+    "name": "Andrew J. Harmening",
+    "executive": false
+   },
+   {
+    "name": "David P. Hollander",
+    "executive": false
+   },
+   {
+    "name": "Randolph W. Melville",
+    "executive": false
+   },
+   {
+    "name": "Jaime Montemayor",
+    "executive": false,
+    "person": 1803669
+   },
+   {
+    "name": "Timothy H. Murphy",
+    "executive": false
+   },
+   {
+    "name": "Andrew N. Nunemaker",
+    "executive": false
+   },
+   {
+    "name": "Anne M. Paradis",
+    "executive": false
+   },
+   {
+    "name": "Sandra R. Rogers",
+    "executive": false
+   },
+   {
+    "name": "Aarti S. Shah",
+    "executive": false,
+    "person": 1725292
+   },
+   {
+    "name": "Juan C. Zarate",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "GuideWell Mutual Holding",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.guidewell.com/who-we-are/our-leaders",
+  "asOf": "live page, read 2026-12-25",
+  "note": "",
+  "directors": [
+   {
+    "name": "Thomas G. Kuntz",
+    "executive": false
+   },
+   {
+    "name": "Kristen Blum",
+    "executive": false,
+    "person": 1681247
+   },
+   {
+    "name": "Julia M. Brown",
+    "executive": false
+   },
+   {
+    "name": "Sylvia Mathews Burwell",
+    "executive": false,
+    "person": 1277278
+   },
+   {
+    "name": "Timothy Cost",
+    "executive": false
+   },
+   {
+    "name": "William Weatherford",
+    "executive": false,
+    "person": 1806224
+   },
+   {
+    "name": "Brian D. Pieninck",
+    "executive": true
+   },
+   {
+    "name": "Maria Sastre",
+    "executive": false,
+    "person": 1071252
+   },
+   {
+    "name": "Rasesh Thakkar",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "American Family Insurance Group",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://oci.wi.gov/Documents/Companies/AcqBowOffcrsAndDrctrs.pdf",
+  "asOf": "filed with cover letter dated 2026-08-28",
+  "note": "",
+  "directors": [
+   {
+    "name": "William B. Westrate",
+    "executive": true
+   },
+   {
+    "name": "Mark Afable",
+    "executive": false
+   },
+   {
+    "name": "Londa J. Dewey",
+    "executive": false
+   },
+   {
+    "name": "Idalene F. Kesner",
+    "executive": false,
+    "person": 1491154
+   },
+   {
+    "name": "Rakesh Khurana",
+    "executive": false
+   },
+   {
+    "name": "Michael M. Knetter",
+    "executive": false
+   },
+   {
+    "name": "Antoinette Leatherberry",
+    "executive": false,
+    "person": 1834624
+   },
+   {
+    "name": "Cory Nettles",
+    "executive": false
+   },
+   {
+    "name": "Rosa G. Rios",
+    "executive": false
+   },
+   {
+    "name": "Paul S. Shain",
+    "executive": false
+   },
+   {
+    "name": "Thomas M. Tefft",
+    "executive": false
+   },
+   {
+    "name": "Scott A. Wrobbel",
+    "executive": false
+   },
+   {
+    "name": "Telisa L. Yancy",
+    "executive": true
+   },
+   {
+    "name": "Thomas J. Zimbrick",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Guardian Life Ins. Co. of America",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://assets.ctfassets.net/gau1nv66ynug/4N9NHWfiEqfSjZqQjYhkQW/41b33c3d1e46e1a8a065da217a3182ff/The-Guardian-2025-Annual-web_v2.pdf",
+  "asOf": "2025 annual report (published 2026)",
+  "note": "",
+  "directors": [
+   {
+    "name": "Andrew J. McMahon",
+    "executive": true
+   },
+   {
+    "name": "John J. Brennan",
+    "executive": false,
+    "person": 1485472
+   },
+   {
+    "name": "William C. Freda",
+    "executive": false,
+    "person": 1626695
+   },
+   {
+    "name": "Christopher T. Jenny",
+    "executive": false
+   },
+   {
+    "name": "Catherine Keating",
+    "executive": false,
+    "person": 1640781
+   },
+   {
+    "name": "Eric L. Kelly",
+    "executive": false
+   },
+   {
+    "name": "Eileen K. Murray",
+    "executive": false,
+    "person": 1341752
+   },
+   {
+    "name": "Gary A. Norcross",
+    "executive": false
+   },
+   {
+    "name": "Vivek Sankaran",
+    "executive": false,
+    "person": 1671619
+   },
+   {
+    "name": "Lauren Tyler",
+    "executive": false,
+    "person": 1765744
+   },
+   {
+    "name": "Vikram Malhotra",
+    "executive": false,
+    "person": 2146964
+   }
+  ]
+ },
+ {
+  "company": "Pacific Life",
+  "coverage": "partial",
+  "basis": "unconfirmed list",
+  "source": "https://www.pacificlife.com/crp/public/financials/2025_Annual_Report.pdf",
+  "asOf": "2025 annual report (published 2026) and undated leadership page, both seen only through search results",
+  "note": "INCOMPLETE: 9 of 10. pacificlife.com refuses automated access, so none of its pages was read directly; these names come from search-engine extracts of its 2025 annual report, leadership page and bio pages. The leadership page is reported to say there are ten directors; the tenth was not identified. Dwight Decker and Dean Yoost retired in May 2025. Board is that of Pacific Mutual Holding Company. T",
+  "directors": [
+   {
+    "name": "Mariann Byerwalter",
+    "executive": false,
+    "person": 1233561
+   },
+   {
+    "name": "Darryl D. Button",
+    "executive": true
+   },
+   {
+    "name": "Christopher D. Furman",
+    "executive": false
+   },
+   {
+    "name": "Louise Pentland",
+    "executive": false,
+    "person": 1643724
+   },
+   {
+    "name": "Michael Shepherd",
+    "executive": false,
+    "person": 1680502
+   },
+   {
+    "name": "Scott D. Stowell",
+    "executive": false,
+    "person": 1202212
+   },
+   {
+    "name": "Peter J. Taylor",
+    "executive": false,
+    "person": 1536528
+   },
+   {
+    "name": "Maria Teresa Tejada",
+    "executive": false,
+    "person": 1917720
+   },
+   {
+    "name": "Kerry Williams",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Auto-Owners Insurance",
+  "coverage": "none",
+  "basis": "unconfirmed list",
+  "source": "https://www.auto-owners.com/about/annual-report",
+  "asOf": "2025 annual report (03-26)",
+  "note": "INCOMPLETE: only the chairman could be confirmed; treat the board as unknown. Neither the website nor the 2025 annual report lists the board. State exam reports found cover subsidiaries' boards only (all insiders at year-end 2024), so they were not used. The state corporate registry pages (Florida, Virginia) refused automated access.",
+  "directors": []
+ },
+ {
+  "company": "Peter Kiewit Sons'",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://illuminem.b-cdn.net/datahub/Sustainability_Reports/2024_Kiewit.pdf",
+  "asOf": "2024 Sustainability Report; list headed 'Board of Directors (2025)'",
+  "note": "",
+  "directors": [
+   {
+    "name": "Richard A. Lanoha",
+    "executive": true
+   },
+   {
+    "name": "Bruce E. Grewcock",
+    "executive": false
+   },
+   {
+    "name": "Kenneth E. Stinson",
+    "executive": false
+   },
+   {
+    "name": "Walter L. Bentley",
+    "executive": true
+   },
+   {
+    "name": "David A. Flickinger",
+    "executive": true
+   },
+   {
+    "name": "William D. Glaser",
+    "executive": true
+   },
+   {
+    "name": "Gregory A. Hill",
+    "executive": true
+   },
+   {
+    "name": "Chad C. Jessen",
+    "executive": true
+   },
+   {
+    "name": "David J. Miles",
+    "executive": true
+   },
+   {
+    "name": "Thomas S. Shelby",
+    "executive": true
+   },
+   {
+    "name": "Neil W. Duffin",
+    "executive": false
+   },
+   {
+    "name": "Lynn L. Elsenhans",
+    "executive": false
+   },
+   {
+    "name": "Michael R. McCarthy",
+    "executive": false,
+    "person": 1008544
+   },
+   {
+    "name": "Douglas R. Oberhelman",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Land O'Lakes",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.landolakesinc.com/who-we-are/leadership/",
+  "asOf": "live page, read 2026-12-25",
+  "note": "",
+  "directors": [
+   {
+    "name": "Rick Brand",
+    "executive": false
+   },
+   {
+    "name": "Justin Curti",
+    "executive": false
+   },
+   {
+    "name": "Brice Elnicki",
+    "executive": false
+   },
+   {
+    "name": "Jared Fernandes",
+    "executive": false
+   },
+   {
+    "name": "Sadie Frericks",
+    "executive": false
+   },
+   {
+    "name": "Steve Harnish",
+    "executive": false
+   },
+   {
+    "name": "Aaron Johnson",
+    "executive": false
+   },
+   {
+    "name": "Jeff Johnson",
+    "executive": false
+   },
+   {
+    "name": "Neal Keppy",
+    "executive": false
+   },
+   {
+    "name": "Scott Logue",
+    "executive": false
+   },
+   {
+    "name": "Stephen Mancebo",
+    "executive": false
+   },
+   {
+    "name": "Andrew Mason",
+    "executive": false
+   },
+   {
+    "name": "Jeff Peck",
+    "executive": false
+   },
+   {
+    "name": "Ross Plumberg",
+    "executive": false
+   },
+   {
+    "name": "Gretchen Rockstad",
+    "executive": false
+   },
+   {
+    "name": "Paul Schweiger",
+    "executive": false
+   },
+   {
+    "name": "Chris Sukalski",
+    "executive": false
+   },
+   {
+    "name": "Darren Taber",
+    "executive": false
+   },
+   {
+    "name": "Chris Wagner",
+    "executive": false
+   },
+   {
+    "name": "Josh Zonneveld",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Farmers Insurance Exchange",
+  "coverage": "none",
+  "basis": "unconfirmed list",
+  "source": "https://www.farmers.com/board-of-governors (not readable: redirects to a login)",
+  "asOf": "not read",
+  "note": "No current list could be read. The company has a 'Farmers Boards of Governors' page but it now redirects to a login. The company's Exchange update page says the next annual members meeting is 15 March 2027 and names no governors. Latest full list read is five years old, as of 31 Dec 2021 (California Department of Insurance exam report, https://www.insurance.ca.gov/0250-insurers/0300-insurers/0400-",
+  "directors": []
+ },
+ {
+  "company": "Mutual of Omaha",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.mutualofomaha.com/about/company-profile/leadership",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "Josephine P. Abboud",
+    "executive": false
+   },
+   {
+    "name": "James T. Blackledge",
+    "executive": true
+   },
+   {
+    "name": "Edward J. Bonach",
+    "executive": false
+   },
+   {
+    "name": "James R. Boyle",
+    "executive": false
+   },
+   {
+    "name": "Kimberly N. Ellison-Taylor",
+    "executive": false,
+    "person": 1842808
+   },
+   {
+    "name": "Tamara S. Franklin",
+    "executive": false
+   },
+   {
+    "name": "Rodrigo López",
+    "executive": false
+   },
+   {
+    "name": "Derek R. McClain",
+    "executive": false
+   },
+   {
+    "name": "Paula R. Meyer",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Western & Southern Financial Group",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.westernsouthern.com/about/leadership/senior-leadership",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "John F. Barrett",
+    "executive": true
+   },
+   {
+    "name": "Phillip R. Cox",
+    "executive": false
+   },
+   {
+    "name": "James C. Hale",
+    "executive": false
+   },
+   {
+    "name": "Robert L. Lawrence",
+    "executive": false
+   },
+   {
+    "name": "James K. Risk III",
+    "executive": false
+   },
+   {
+    "name": "George A. Schaefer Jr.",
+    "executive": false
+   },
+   {
+    "name": "Elizabeth A. Smith",
+    "executive": false
+   },
+   {
+    "name": "Robert B. Truitt",
+    "executive": false
+   },
+   {
+    "name": "Thomas L. Williams",
+    "executive": false
+   },
+   {
+    "name": "John P. Zanotti",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Thrivent Financial",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.thrivent.com/about-us/our-leadership",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "Lynn Crump-Caine",
+    "executive": false
+   },
+   {
+    "name": "Teresa J. Rasmussen",
+    "executive": true
+   },
+   {
+    "name": "Deborah M. Ackerman",
+    "executive": false
+   },
+   {
+    "name": "Kenneth A. Carow",
+    "executive": false
+   },
+   {
+    "name": "Bradford N. Creswell",
+    "executive": false
+   },
+   {
+    "name": "N. Cornell Boggs III",
+    "executive": false
+   },
+   {
+    "name": "Eric J. Draut",
+    "executive": false
+   },
+   {
+    "name": "Jill B. Louis",
+    "executive": false
+   },
+   {
+    "name": "Kathryn V. Marinello",
+    "executive": false,
+    "person": 1378931
+   },
+   {
+    "name": "Brian J. McGrane",
+    "executive": false
+   },
+   {
+    "name": "Nichole B. Pechet",
+    "executive": false
+   },
+   {
+    "name": "Angela S. Rieger",
+    "executive": false
+   },
+   {
+    "name": "John C. Rademacher",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "FM",
+  "coverage": "partial",
+  "basis": "unconfirmed list",
+  "source": "https://www.insurancebusinessmag.com/us/news/breaking-news/fm-global-taps-nonprofit-evp-to-global-board-of-directors-468711.aspx",
+  "asOf": "2023-12-01",
+  "note": "fm.com refuses automated access, so its current leadership page was not read. Names come from the full board list in the December 2023 article, except Shannon Cullinan (https://evp.nd.edu/about/evp-biography/, live page). Search-engine extracts of FM's own leadership page (undated, after April 2024) agree with all 10 names here and also show Paul Jewer (President and CEO, High Liner Foods), who is",
+  "directors": [
+   {
+    "name": "Malcolm C. Roberts",
+    "executive": true
+   },
+   {
+    "name": "Frank T. Connor",
+    "executive": false
+   },
+   {
+    "name": "Shannon B. Cullinan",
+    "executive": false
+   },
+   {
+    "name": "Colin Day",
+    "executive": false
+   },
+   {
+    "name": "Frank J. Dellaquila",
+    "executive": false,
+    "person": 1470848
+   },
+   {
+    "name": "Michel Giannuzzi",
+    "executive": false
+   },
+   {
+    "name": "Christine M. McCarthy",
+    "executive": false,
+    "person": 1332169
+   },
+   {
+    "name": "Christine Kocot McCoy",
+    "executive": false
+   },
+   {
+    "name": "Thomas J. Quinlan III",
+    "executive": false
+   },
+   {
+    "name": "David T. Walton",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Ace Hardware",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://newsroom.acehardware.com/2026-06-01-Ace-Hardware-Announces-New-2026-Board-Members-and-Director-Re-Elections-Following-Companys-Annual-Meeting",
+  "asOf": "2026-06-01",
+  "note": "",
+  "directors": [
+   {
+    "name": "Steven Burggraf",
+    "executive": false
+   },
+   {
+    "name": "David Cripe",
+    "executive": false
+   },
+   {
+    "name": "Mark Driscoll",
+    "executive": false
+   },
+   {
+    "name": "Megan Hamilton",
+    "executive": false
+   },
+   {
+    "name": "Brandi Joplin",
+    "executive": false
+   },
+   {
+    "name": "Eric Lauterbach",
+    "executive": false
+   },
+   {
+    "name": "David Majure",
+    "executive": false
+   },
+   {
+    "name": "Matt Mazzone",
+    "executive": false
+   },
+   {
+    "name": "James Nichols",
+    "executive": false
+   },
+   {
+    "name": "Kirsten Pellicer",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Securian Financial Group",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.securian.com/about-us/our-company/governance/board-of-directors.html",
+  "asOf": "live page",
+  "note": "",
+  "directors": [
+   {
+    "name": "Jay D. Debertin",
+    "executive": false
+   },
+   {
+    "name": "Benjamin G. S. Fowke III",
+    "executive": false,
+    "person": 1206908
+   },
+   {
+    "name": "Sara H. Gavin",
+    "executive": false
+   },
+   {
+    "name": "Eric B. Goodman",
+    "executive": false
+   },
+   {
+    "name": "Christopher M. Hilger",
+    "executive": true
+   },
+   {
+    "name": "Darryl R. Jackson",
+    "executive": false
+   },
+   {
+    "name": "D. Bryan Jordan",
+    "executive": false
+   },
+   {
+    "name": "James P. Kolar",
+    "executive": false
+   },
+   {
+    "name": "Stephanie A. J. Lundquist",
+    "executive": false
+   },
+   {
+    "name": "Pradip Patiath",
+    "executive": false,
+    "person": 2136149
+   },
+   {
+    "name": "Susan M. Reibel",
+    "executive": false
+   },
+   {
+    "name": "Elizabeth A. Simermeyer",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Freddie Mac",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC annual report or proxy statement",
+  "asOf": "2026-02-12",
+  "note": "",
+  "directors": [
+   {
+    "name": "Mark H. Bloom",
+    "executive": false,
+    "person": 1795399
+   },
+   {
+    "name": "Kathleen L. Casey",
+    "executive": false
+   },
+   {
+    "name": "David S. Farbman",
+    "executive": false
+   },
+   {
+    "name": "Aleem Gillani",
+    "executive": false,
+    "person": 1518495
+   },
+   {
+    "name": "Michael T. Hutchins",
+    "executive": true
+   },
+   {
+    "name": "Clinton C. Jones III",
+    "executive": false
+   },
+   {
+    "name": "Ralph W. Kittle III",
+    "executive": false
+   },
+   {
+    "name": "Michael Parrott",
+    "executive": false,
+    "person": 2065985
+   },
+   {
+    "name": "William J. Pulte",
+    "executive": false,
+    "person": 1684592
+   },
+   {
+    "name": "Kenny M. Smith",
+    "executive": true,
+    "person": 2103641
+   }
+  ]
+ },
+ {
+  "company": "CHS",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC 8-K, member election of 2026-12-04",
+  "asOf": "2026-12-07",
+  "note": "",
+  "directors": [
+   {
+    "name": "David Beckman",
+    "executive": false
+   },
+   {
+    "name": "Clinton J. Blew",
+    "executive": false
+   },
+   {
+    "name": "Hal Clemensen",
+    "executive": false
+   },
+   {
+    "name": "Scott Cordes",
+    "executive": false
+   },
+   {
+    "name": "Christopher Edgington",
+    "executive": false
+   },
+   {
+    "name": "Jon Erickson",
+    "executive": false
+   },
+   {
+    "name": "Mark Farrell",
+    "executive": false
+   },
+   {
+    "name": "Alan Holm",
+    "executive": false
+   },
+   {
+    "name": "Tracy Jones",
+    "executive": false
+   },
+   {
+    "name": "David Kayser",
+    "executive": false
+   },
+   {
+    "name": "Anthony Rossman",
+    "executive": false
+   },
+   {
+    "name": "Nathan Schulte",
+    "executive": false,
+    "person": 2169227
+   },
+   {
+    "name": "Jason Scrupps",
+    "executive": false,
+    "person": 2169236
+   },
+   {
+    "name": "Trent Sherven",
+    "executive": false
+   },
+   {
+    "name": "Jerrad Stroh",
+    "executive": false
+   },
+   {
+    "name": "Kevin Throener",
+    "executive": false
+   },
+   {
+    "name": "Cortney Wagner",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Continental Resources",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC annual report or proxy statement",
+  "asOf": "2026-02-23",
+  "note": "",
+  "directors": [
+   {
+    "name": "Harold G. Hamm",
+    "executive": false
+   },
+   {
+    "name": "Shelly Lambertz",
+    "executive": true
+   },
+   {
+    "name": "Robert D. Lawler",
+    "executive": true
+   }
+  ]
+ },
+ {
+  "company": "Seaboard",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC annual report or proxy statement",
+  "asOf": "2026-03-06",
+  "note": "",
+  "directors": [
+   {
+    "name": "Ellen S. Bresky",
+    "executive": false
+   },
+   {
+    "name": "David A. Adamsen",
+    "executive": false
+   },
+   {
+    "name": "Douglas W. Baena",
+    "executive": false
+   },
+   {
+    "name": "Paul M. Squires",
+    "executive": false
+   },
+   {
+    "name": "Frances B. Shifman",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "Icahn Enterprises",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC annual report or proxy statement",
+  "asOf": "2026-02-26",
+  "note": "",
+  "directors": [
+   {
+    "name": "Carl C. Icahn",
+    "executive": false,
+    "person": 921669
+   },
+   {
+    "name": "Andrew Teno",
+    "executive": true
+   },
+   {
+    "name": "Ted Papapostolou",
+    "executive": true,
+    "person": 1817513
+   },
+   {
+    "name": "Denise Barton",
+    "executive": false
+   },
+   {
+    "name": "Nancy Dunlap",
+    "executive": false
+   },
+   {
+    "name": "Margarita Palau-Hernandez",
+    "executive": false,
+    "person": 1674695
+   }
+  ]
+ },
+ {
+  "company": "Bitgo Holdings",
+  "coverage": "full",
+  "basis": "annual report",
+  "source": "SEC annual report or proxy statement",
+  "asOf": "2026-03-27",
+  "note": "",
+  "directors": [
+   {
+    "name": "Michael Belshe",
+    "executive": true,
+    "person": 1908561
+   },
+   {
+    "name": "Chen Fang",
+    "executive": true,
+    "person": 2084950
+   },
+   {
+    "name": "Brian Brooks",
+    "executive": false,
+    "person": 1624877
+   },
+   {
+    "name": "Justin Evans",
+    "executive": false,
+    "person": 1612710
+   },
+   {
+    "name": "Brian Murray",
+    "executive": false,
+    "person": 2083507
+   },
+   {
+    "name": "Sunita Parasuraman",
+    "executive": false,
+    "person": 1901482
+   },
+   {
+    "name": "Vivek Pattipati",
+    "executive": false,
+    "person": 2082317
+   }
+  ]
+ },
+ {
+  "company": "Jones Financial (Edward Jones)",
+  "coverage": "none",
+  "basis": "annual report",
+  "source": "SEC annual report",
+  "asOf": "2026-03-13",
+  "note": "A partnership run by a managing partner and leadership team; it has no board of directors.",
+  "directors": []
+ },
+ {
+  "company": "Shopify",
+  "coverage": "full",
+  "basis": "SEC filing",
+  "source": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000030/shop-20260616.htm",
+  "asOf": "2026-07-02",
+  "note": "Ten directors elected 16 June 2026, less Prashanth Mahendra-Rajah, who resigned 2 July 2026.",
+  "directors": [
+   {
+    "name": "Tobias Lütke",
+    "executive": true,
+    "person": 1666546
+   },
+   {
+    "name": "Lulu Cheng Meservey",
+    "executive": false
+   },
+   {
+    "name": "David Heinemeier Hansson",
+    "executive": false
+   },
+   {
+    "name": "Kevin Scott",
+    "executive": false
+   },
+   {
+    "name": "Toby Shannan",
+    "executive": false
+   },
+   {
+    "name": "Jeanne DeWitt Grosser",
+    "executive": false
+   },
+   {
+    "name": "Jeremy Levine",
+    "executive": false
+   },
+   {
+    "name": "Fidji Simo",
+    "executive": false
+   },
+   {
+    "name": "Joseph Natale",
+    "executive": false
+   }
+  ]
+ },
+ {
+  "company": "OpenAI",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://openai.com/our-structure/",
+  "asOf": "live page",
+  "note": "Board of OpenAI Group PBC. Zico Kolter sits on the controlling OpenAI Foundation board and is a non-voting observer here, so is not counted.",
+  "directors": [
+   {
+    "name": "Bret Taylor",
+    "executive": false
+   },
+   {
+    "name": "Adam D'Angelo",
+    "executive": false
+   },
+   {
+    "name": "Paul Christiano",
+    "executive": false
+   },
+   {
+    "name": "Sue Desmond-Hellmann",
+    "executive": false,
+    "person": 1507911
+   },
+   {
+    "name": "Paul M. Nakasone",
+    "executive": false
+   },
+   {
+    "name": "Adebayo Ogunlesi",
+    "executive": false,
+    "person": 1481450
+   },
+   {
+    "name": "Nicole Seligman",
+    "executive": false
+   },
+   {
+    "name": "David Vélez",
+    "executive": false
+   },
+   {
+    "name": "Robin Vince",
+    "executive": false,
+    "person": 1825740
+   },
+   {
+    "name": "Sam Altman",
+    "executive": true
+   }
+  ]
+ },
+ {
+  "company": "Bechtel",
+  "coverage": "full",
+  "basis": "company website or report",
+  "source": "https://www.bechtel.com/people/leadership/",
+  "asOf": "live page, read 2026-12-26",
+  "note": "Executive and non-executive directors. David MacLennan, Rob Portman and Tom Nelson matched to their other boards from their Bechtel biographies.",
+  "directors": [
+   {
+    "name": "Brendan Bechtel",
+    "executive": true
+   },
+   {
+    "name": "Craig Albert",
+    "executive": true
+   },
+   {
+    "name": "Catherine Hunt Ryan",
+    "executive": true
+   },
+   {
+    "name": "Darren Mort",
+    "executive": true
+   },
+   {
+    "name": "Keith Hennessey",
+    "executive": true
+   },
+   {
+    "name": "Vikas Joshi",
+    "executive": true
+   },
+   {
+    "name": "Cliff Rankin",
+    "executive": true
+   },
+   {
+    "name": "Riley Bechtel",
+    "executive": false
+   },
+   {
+    "name": "Eric Dachs",
+    "executive": false
+   },
+   {
+    "name": "Alec Gallimore",
+    "executive": false
+   },
+   {
+    "name": "Catherine Tanna",
+    "executive": false
+   },
+   {
+    "name": "David W. MacLennan",
+    "executive": false,
+    "person": 1498535
+   },
+   {
+    "name": "Thomas C. Nelson",
+    "executive": false,
+    "person": 1249592
+   },
+   {
+    "name": "Rob Portman",
+    "executive": false,
+    "person": 1973769
+   }
+  ]
+ },
+ {
+  "company": "The Aerospace Corporation",
+  "coverage": "full",
+  "basis": "unconfirmed list",
+  "source": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_08A.zip",
+  "asOf": "zip of tax filings, for the year to 2025-09-30",
+  "note": "Trustees named in the nonprofit’s Form 990 (file 202632189349300933_public.xml), less former CEO S. J. Isakowitz. Some may have left since. First names are given where a press release confirms them.",
+  "directors": [
+   {
+    "name": "Paul J. Selva",
+    "executive": false
+   },
+   {
+    "name": "David W. Thompson",
+    "executive": false
+   },
+   {
+    "name": "Larry D. James",
+    "executive": false
+   },
+   {
+    "name": "J. D. Grant",
+    "executive": false
+   },
+   {
+    "name": "D. L. Norquist",
+    "executive": false
+   },
+   {
+    "name": "R. A. Rothrock",
+    "executive": false
+   },
+   {
+    "name": "S. J. Helms",
+    "executive": false
+   },
+   {
+    "name": "D. J. Newman",
+    "executive": false
+   },
+   {
+    "name": "S. Preston",
+    "executive": false
+   },
+   {
+    "name": "B. Amin",
+    "executive": false
+   },
+   {
+    "name": "D. E. Hastings",
+    "executive": false
+   },
+   {
+    "name": "P. J. Zarodkiewicz",
+    "executive": false
+   },
+   {
+    "name": "Randall G. Walden",
+    "executive": false
+   },
+   {
+    "name": "J. F. Bridenstine",
+    "executive": false
+   },
+   {
+    "name": "D. D. Thompson",
+    "executive": false
+   },
+   {
+    "name": "Frank Calvelli",
+    "executive": false
+   },
+   {
+    "name": "William Ballard Hurd",
+    "executive": false
+   },
+   {
+    "name": "Linda R. Urrutia-Varhall",
+    "executive": false
+   },
+   {
+    "name": "Cecil D. Haney",
+    "executive": false,
+    "person": 1769664
+   },
+   {
+    "name": "William LaPlante",
+    "executive": false,
+    "person": 2068716
+   }
+  ]
+ },
+ {
+  "company": "Anduril Industries",
+  "coverage": "none",
+  "basis": "",
+  "source": "",
+  "asOf": "not found",
+  "note": "The company publishes no board list.",
+  "directors": []
+ }
+]

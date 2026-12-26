@@ -1,0 +1,384 @@
+{
+ "about": "Puts the more detailed or differently worded industry names from our two company lists into standard industries. Companies listed under \"exceptions\" would land in the wrong one by name alone.",
+ "industries": {
+  "Aerospace & Defense": [
+   "Aerospace & Defense"
+  ],
+  "Air Freight & Logistics": [
+   "Air Freight & Logistics"
+  ],
+  "Passenger Airlines": [
+   "Airlines",
+   "Passenger Airlines"
+  ],
+  "Ground Transportation": [
+   "Cargo Ground Transportation",
+   "Passenger Ground Transportation",
+   "Rail Transportation",
+   "Transportation and Logistics"
+  ],
+  "Building Products": [
+   "Building Materials, Glass",
+   "Building Products"
+  ],
+  "Construction & Engineering": [
+   "Construction & Engineering",
+   "Engineering & Construction"
+  ],
+  "Machinery": [
+   "Agricultural & Farm Machinery",
+   "Construction Machinery & Heavy Transportation Equipment",
+   "Construction and Farm Machinery",
+   "Industrial Machinery & Supplies & Components"
+  ],
+  "Electrical Equipment": [
+   "Electrical Components & Equipment",
+   "Heavy Electrical Equipment"
+  ],
+  "Industrial Conglomerates": [
+   "Industrial Conglomerates"
+  ],
+  "Commercial Services & Supplies": [
+   "Diversified Outsourcing Services",
+   "Diversified Support Services",
+   "Environmental & Facilities Services"
+  ],
+  "Professional Services": [
+   "Data Processing & Outsourced Services",
+   "Human Resource & Employment Services",
+   "Research & Consulting Services"
+  ],
+  "Trading Companies & Distributors": [
+   "Trading Companies & Distributors",
+   "Wholesalers: Diversified"
+  ],
+  "Oil, Gas & Consumable Fuels": [
+   "Energy",
+   "Integrated Oil & Gas",
+   "Mining, Crude-Oil Production",
+   "Oil & Gas Exploration & Production",
+   "Oil & Gas Refining & Marketing",
+   "Oil & Gas Storage & Transportation",
+   "Petroleum Refining",
+   "Pipelines"
+  ],
+  "Energy Equipment & Services": [
+   "Oil & Gas Equipment & Services",
+   "Oil and Gas Equipment, Services"
+  ],
+  "Media": [
+   "Advertising",
+   "Broadcasting",
+   "Cable & Satellite",
+   "Publishing"
+  ],
+  "Entertainment": [
+   "Entertainment",
+   "Interactive Home Entertainment",
+   "Movies & Entertainment"
+  ],
+  "Interactive Media & Services": [
+   "Interactive Media & Services"
+  ],
+  "Diversified Telecommunication Services": [
+   "Integrated Telecommunication Services",
+   "Telecommunications"
+  ],
+  "Wireless Telecommunication Services": [
+   "Wireless Telecommunication Services"
+  ],
+  "Biotechnology": [
+   "Biotechnology"
+  ],
+  "Pharmaceuticals": [
+   "Pharmaceuticals"
+  ],
+  "Health Care Equipment & Supplies": [
+   "Health Care Equipment",
+   "Health Care Supplies",
+   "Medical Products and Equipment"
+  ],
+  "Health Care Providers & Services": [
+   "Health Care Distributors",
+   "Health Care Facilities",
+   "Health Care Services",
+   "Health Care: Insurance and Managed Care",
+   "Health Care: Medical Facilities",
+   "Health Care: Pharmacy and Other Services",
+   "Managed Health Care",
+   "Wholesalers: Health Care"
+  ],
+  "Health Care Technology": [
+   "Health Care Technology"
+  ],
+  "Life Sciences Tools & Services": [
+   "Life Sciences Tools & Services"
+  ],
+  "Software": [
+   "Application Software",
+   "Systems Software"
+  ],
+  "IT Services": [
+   "IT Consulting & Other Services",
+   "Information Technology Services",
+   "Internet Services & Infrastructure"
+  ],
+  "Communications Equipment": [
+   "Communications Equipment"
+  ],
+  "Electronic Equipment, Instruments & Components": [
+   "Electronic Components",
+   "Electronic Equipment & Instruments",
+   "Electronic Manufacturing Services",
+   "Semiconductors and Other Electronic Components",
+   "Technology Distributors",
+   "Wholesalers: Electronics and Office Equipment"
+  ],
+  "Semiconductors & Semiconductor Equipment": [
+   "Semiconductor Materials & Equipment",
+   "Semiconductors"
+  ],
+  "Technology Hardware, Storage & Peripherals": [
+   "Technology Hardware, Storage & Peripherals"
+  ],
+  "Textiles, Apparel & Luxury Goods": [
+   "Apparel",
+   "Apparel, Accessories & Luxury Goods",
+   "Footwear"
+  ],
+  "Specialty Retail": [
+   "Apparel Retail",
+   "Automotive Retail",
+   "Automotive Retailing, Services",
+   "Computer & Electronics Retail",
+   "Home Improvement Retail",
+   "Homefurnishing Retail",
+   "Other Specialty Retail",
+   "Specialty Retailers: Apparel",
+   "Specialty Retailers: Other"
+  ],
+  "Broadline Retail": [
+   "Broadline Retail",
+   "General Merchandisers",
+   "Internet Services and Retailing"
+  ],
+  "Automobiles": [
+   "Automobile Manufacturers"
+  ],
+  "Automobile Components": [
+   "Automotive Parts & Equipment",
+   "Motor Vehicles & Parts"
+  ],
+  "Household Durables": [
+   "Consumer Electronics",
+   "Electronics, Electrical Equip.",
+   "Home Equipment, Furnishings",
+   "Homebuilders",
+   "Homebuilding",
+   "Household Appliances"
+  ],
+  "Hotels, Restaurants & Leisure": [
+   "Casinos & Gaming",
+   "Food Services",
+   "Hotels, Casinos, Resorts",
+   "Hotels, Resorts & Cruise Lines",
+   "Restaurants"
+  ],
+  "Leisure Products": [
+   "Leisure Products"
+  ],
+  "Distributors": [
+   "Distributors"
+  ],
+  "Diversified Consumer Services": [
+   "Specialized Consumer Services"
+  ],
+  "Banks": [
+   "Commercial Banks",
+   "Diversified Banks",
+   "Regional Banks"
+  ],
+  "Capital Markets": [
+   "Asset Management & Custody Banks",
+   "Financial Exchanges & Data",
+   "Investment Banking & Brokerage",
+   "Securities"
+  ],
+  "Consumer Finance": [
+   "Consumer Finance"
+  ],
+  "Financial Services": [
+   "Commercial & Residential Mortgage Finance",
+   "Diversified Financials",
+   "Multi-Sector Holdings",
+   "Transaction & Payment Processing Services"
+  ],
+  "Insurance": [
+   "Insurance Brokers",
+   "Insurance: Life, Health (Mutual)",
+   "Insurance: Life, Health (stock)",
+   "Insurance: Property and Casualty (Mutual)",
+   "Insurance: Property and Casualty (Stock)",
+   "Life & Health Insurance",
+   "Multi-line Insurance",
+   "Property & Casualty Insurance",
+   "Reinsurance"
+  ],
+  "Chemicals": [
+   "Chemicals",
+   "Commodity Chemicals",
+   "Fertilizers & Agricultural Chemicals",
+   "Industrial Gases",
+   "Specialty Chemicals"
+  ],
+  "Construction Materials": [
+   "Construction Materials"
+  ],
+  "Metals & Mining": [
+   "Copper",
+   "Gold",
+   "Metals",
+   "Steel"
+  ],
+  "Containers & Packaging": [
+   "Metal, Glass & Plastic Containers",
+   "Packaging, Containers",
+   "Paper & Plastic Packaging Products & Materials"
+  ],
+  "Food Products": [
+   "Agricultural Products & Services",
+   "Food Consumer Products",
+   "Food Production",
+   "Packaged Foods & Meats"
+  ],
+  "Beverages": [
+   "Beverages",
+   "Distillers & Vintners",
+   "Soft Drinks & Non-alcoholic Beverages"
+  ],
+  "Consumer Staples Distribution & Retail": [
+   "Consumer Staples Merchandise Retail",
+   "Food Distributors",
+   "Food Retail",
+   "Food and Drug Stores",
+   "Wholesalers: Food and Grocery"
+  ],
+  "Household Products": [
+   "Household Products"
+  ],
+  "Personal Care Products": [
+   "Personal Care Products"
+  ],
+  "Tobacco": [
+   "Tobacco"
+  ],
+  "Electric Utilities": [
+   "Electric Utilities"
+  ],
+  "Gas Utilities": [
+   "Gas Utilities"
+  ],
+  "Multi-Utilities": [
+   "Multi-Utilities"
+  ],
+  "Water Utilities": [
+   "Water Utilities"
+  ],
+  "Independent Power and Renewable Electricity Producers": [
+   "Independent Power Producers & Energy Traders"
+  ],
+  "Residential REITs": [
+   "Multi-Family Residential REITs",
+   "Single-Family Residential REITs"
+  ],
+  "Specialized REITs": [
+   "Data Center REITs",
+   "Other Specialized REITs",
+   "Self-Storage REITs",
+   "Telecom Tower REITs",
+   "Timber REITs"
+  ],
+  "Health Care REITs": [
+   "Health Care REITs"
+  ],
+  "Hotel & Resort REITs": [
+   "Hotel & Resort REITs"
+  ],
+  "Industrial REITs": [
+   "Industrial REITs"
+  ],
+  "Office REITs": [
+   "Office REITs"
+  ],
+  "Retail REITs": [
+   "Retail REITs"
+  ],
+  "Real Estate Management & Development": [
+   "Real Estate Services",
+   "Real estate"
+  ]
+ },
+ "exceptions": {
+  "Professional Services": [
+   "AMTM",
+   "BAH",
+   "CNXC",
+   "KBR",
+   "LDOS",
+   "PSN",
+   "SAIC",
+   "MAN",
+   "CACI"
+  ],
+  "Ground Transportation": [
+   "CAR",
+   "HTZ"
+  ],
+  "Industrial Conglomerates": [
+   "IEP"
+  ],
+  "Air Freight & Logistics": [
+   "GXO"
+  ],
+  "Media": [
+   "SIRI"
+  ],
+  "Electronic Equipment, Instruments & Components": [
+   "NSIT"
+  ],
+  "Hotels, Restaurants & Leisure": [
+   "ARMK"
+  ],
+  "Specialty Retail": [
+   "CHWY",
+   "W"
+  ],
+  "Automobiles": [
+   "THO"
+  ],
+  "Consumer Finance": [
+   "ALLY"
+  ],
+  "Capital Markets": [
+   "JEF",
+   "SNEX"
+  ],
+  "Health Care Providers & Services": [
+   "GuideWell Mutual Holding"
+  ],
+  "Chemicals": [
+   "CTVA"
+  ],
+  "Distributors": [
+   "LKQ",
+   "Ace Hardware"
+  ],
+  "Financial Services": [
+   "GOLD"
+  ],
+  "Consumer Staples Distribution & Retail": [
+   "ANDE",
+   "BJ"
+  ]
+ }
+}

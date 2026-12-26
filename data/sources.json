@@ -1,0 +1,110 @@
+[
+ {
+  "group": "Company lists",
+  "title": "Fortune 500, 2026",
+  "by": "Fortune",
+  "url": "https://fortune.com/ranking/fortune500/",
+  "used": "Which companies are in the Fortune 500, and their ranks",
+  "read": "2026-12-25"
+ },
+ {
+  "group": "Company lists",
+  "title": "How the Fortune 500 is chosen",
+  "by": "Fortune (2024 edition)",
+  "url": "https://fortune.com/franchise-list-page/fortune-500-methodology-2024/",
+  "used": "US companies ranked by total revenue",
+  "read": "2026-12-26"
+ },
+ {
+  "group": "Company lists",
+  "title": "S&P 500 companies",
+  "by": "DataHub, public GitHub dataset",
+  "url": "https://github.com/datasets/s-and-p-500-companies",
+  "used": "Which companies are in the S&P 500, their sectors and SEC IDs",
+  "read": "2026-12-25"
+ },
+ {
+  "group": "Company lists",
+  "title": "List of S&P 500 companies",
+  "by": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+  "used": "Cross-check of the S&P 500 list",
+  "read": "2026-12-25"
+ },
+ {
+  "group": "Company lists",
+  "title": "S&P 500",
+  "by": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/S%26P_500",
+  "used": "Large US-listed companies, chosen by a committee and weighted by market value",
+  "read": "2026-12-26"
+ },
+ {
+  "group": "Company lists",
+  "title": "Largest companies in the USA by market cap",
+  "by": "CompaniesMarketCap",
+  "url": "https://companiesmarketcap.com/usa/largest-companies-in-the-usa-by-market-cap/",
+  "used": "The top 100 by market value, and their ranks",
+  "read": "2026-12-26"
+ },
+ {
+  "group": "Company lists",
+  "title": "The SIPRI Top 100 Arms-producing and Military Services Companies, 2025",
+  "by": "Stockholm International Peace Research Institute, December 2026",
+  "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+  "used": "Which US companies count as defense contractors, and their ranks",
+  "read": "2026-12-26"
+ },
+ {
+  "group": "Company lists",
+  "title": "Global Industry Classification Standard (GICS)",
+  "by": "MSCI and S&P Dow Jones Indices",
+  "url": "https://www.msci.com/indexes/index-resources/gics",
+  "used": "The standard industries behind “Same industry”. We placed companies outside the S&P 500 ourselves, from their Fortune industry",
+  "read": "2026-12-26",
+  "id": "industries"
+ },
+ {
+  "group": "Boards",
+  "title": "Insider transactions data sets",
+  "by": "US Securities and Exchange Commission",
+  "url": "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
+  "used": "Who files as a director of which company, April 2025 to September 2026",
+  "read": "2026-12-25"
+ },
+ {
+  "group": "Boards",
+  "title": "EDGAR company filings",
+  "by": "US Securities and Exchange Commission",
+  "url": "https://www.sec.gov/edgar/search/",
+  "used": "Annual meeting votes, board changes, new insider filings, proxy statements and annual reports",
+  "read": "2026-12-25"
+ },
+ {
+  "id": "study",
+  "group": "Research and law",
+  "title": "Who Killed the Inner Circle? The Decline of the American Corporate Interlock Network",
+  "by": "Johan S. G. Chu and Gerald F. Davis, 2016",
+  "url": "https://webuser.bus.umich.edu/gfdavis/Papers/Chu_Davis_2016.pdf",
+  "used": "Average distance between S&P 500 companies in 2000 and 2010",
+  "read": "2026-12-26"
+ },
+ {
+  "id": "era",
+  "group": "Research and law",
+  "title": "The End of the Era of the Corporate Interlock Network",
+  "by": "Harvard Law School Forum on Corporate Governance, 2012",
+  "url": "https://corpgov.law.harvard.edu/2012/07/09/the-end-of-the-era-of-the-corporate-interlock-network/",
+  "used": "Fall in the number of directors on six or more boards",
+  "read": "2026-12-26"
+ },
+ {
+  "id": "law",
+  "group": "Research and law",
+  "title": "15 U.S. Code § 19: Interlocking directorates and officers",
+  "by": "Legal Information Institute, Cornell Law School",
+  "url": "https://www.law.cornell.edu/uscode/text/15/19",
+  "used": "Limits on serving competing companies",
+  "read": "2026-12-26"
+ }
+]

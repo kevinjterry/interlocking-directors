@@ -1,0 +1,611 @@
+// The map itself: drawing on the canvas, zooming, panning and hovering.
+import { SECTORS, SHORT_SECTORS, type Company, type Link } from './data.ts';
+import { $, el, plural } from './dom.ts';
+import { EXECUTIVE, executiveSeats, graph, groupLinks, inGroup } from './graph.ts';
+import { clusters, layout } from './layout.ts';
+import { choose, goHome, state } from './state.ts';
+
+interface Camera {
+  x: number;
+  y: number;
+  zoom: number;
+}
+interface Picture {
+  canvas: HTMLCanvasElement;
+  camera: Camera | null;
+}
+
+const canvas = $<HTMLCanvasElement>('web');
+const context = canvas.getContext('2d')!;
+const tip = $('tip');
+const stage = $('stage');
+let bodyFont = '';
+const CURVE = 0.22; // how far links bend toward the middle
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+let width = 0;
+let height = 0;
+let wide: boolean | null = null;
+let camera: Camera = { x: 0, y: 0, zoom: 1 };
+let fitZoom = 1;
+let hovered: Company | null = null;
+/** Companies ringed because the reader is pointing at their name in the panel */
+let pointed = new Set<Company>();
+let colors = { background: '', ink: '', soft: '', edge: '', sectors: [] as string[] };
+// What to emphasise, or null for everything
+let litCompanies: Set<Company> | null = null;
+let litLinks: Set<Link> | null = null;
+/** How far the newest ring of a ripple has travelled, from 0 to 1 */
+let spreading = 1;
+let rippleFrame = 0;
+
+const pixelRatio = () => Math.min(2, devicePixelRatio || 1);
+const toX = (x: number, c = camera) => (x - c.x) * c.zoom + width / 2;
+const toY = (y: number, c = camera) => (y - c.y) * c.zoom + height / 2;
+const dotSize = (c: Company) =>
+  c.radius * (camera.zoom / fitZoom) ** 0.55 * Math.min(1.15, Math.max(0.62, fitZoom));
+
+function readColors() {
+  bodyFont = getComputedStyle(document.body).fontFamily;
+  const probe = el('i');
+  document.body.append(probe);
+  const read = (name: string) => {
+    probe.style.color = `var(--${name})`;
+    return getComputedStyle(probe).color;
+  };
+  colors = {
+    background: read('bg'),
+    ink: read('ink'),
+    soft: read('soft'),
+    edge: read('edge'),
+    sectors: SECTORS.map((_, i) => read('s' + i)),
+  };
+  probe.remove();
+  forgetPictures();
+}
+
+// ---- Emphasis
+
+export function emphasise() {
+  const { view, group } = state;
+  litCompanies = litLinks = null;
+  if (view.type === 'company') {
+    litCompanies = new Set([view.company, ...view.company.links.keys()]);
+    litLinks = new Set(view.company.links.values());
+  } else if (view.type === 'person') {
+    litCompanies = new Set(view.person.seats.map((s) => s.company));
+    litLinks = new Set(graph.links.filter((l) => l.people.includes(view.person)));
+  } else if (view.type === 'ripple') {
+    const { degrees, step } = view;
+    const reached = (c: Company) => (degrees.get(c) ?? Infinity) <= step;
+    litCompanies = new Set([...degrees.keys()].filter(reached));
+    // Only the links that carry the ripple outward, not those between companies at the same degree
+    litLinks = new Set(
+      graph.links.filter((l) => reached(l.a) && reached(l.b) && degrees.get(l.a) !== degrees.get(l.b)),
+    );
+  } else if (view.type === 'path') {
+    const { route } = view;
+    litCompanies = new Set(route ?? [view.from, view.to]);
+    litLinks = new Set(route?.slice(1).map((c, i) => c.links.get(route[i])!));
+  } else if (group >= 0) {
+    litCompanies = new Set(graph.companies.filter((c) => inGroup(c, group)));
+    litLinks = new Set(groupLinks(group));
+  }
+}
+
+/** Light everything within this many degrees, with the newest ring travelling outward */
+export function rippleTo(step: number) {
+  const { view } = state;
+  if (view.type !== 'ripple') return;
+  const outward = step === view.step + 1;
+  view.step = step;
+  emphasise();
+  cancelAnimationFrame(rippleFrame);
+  spreading = 1;
+  if (outward && !reducedMotion.matches) {
+    const start = performance.now();
+    const move = (now: number) => {
+      spreading = Math.min(1, Math.max(0, (now - start) / 900));
+      draw();
+      if (spreading < 1) rippleFrame = requestAnimationFrame(move);
+    };
+    spreading = 0;
+    rippleFrame = requestAnimationFrame(move);
+  }
+  draw();
+}
+
+/** The company a highlighted link takes its colour from, if any */
+function linkOwner(link: Link): Company | null {
+  const { view, group } = state;
+  if (view.type === 'company' || view.type === 'ripple') return view.company;
+  if (hovered && !litCompanies) return hovered;
+  if (view.type !== 'home' || group < 0) return null;
+  if (group === EXECUTIVE) return executiveSeats(link)[0].company;
+  return inGroup(link.a, group) ? link.a : link.b;
+}
+
+// ---- Drawing
+
+let queued = 0;
+export function draw() {
+  queued ||= requestAnimationFrame(() => {
+    queued = 0;
+    paint();
+  });
+}
+
+function bend(link: Link, c = camera) {
+  const ax = toX(link.a.x, c);
+  const ay = toY(link.a.y, c);
+  const bx = toX(link.b.x, c);
+  const by = toY(link.b.y, c);
+  const mx = ((ax + bx) / 2) * (1 - CURVE) + toX(0, c) * CURVE;
+  const my = ((ay + by) / 2) * (1 - CURVE) + toY(0, c) * CURVE;
+  return [ax, ay, mx, my, bx, by] as const;
+}
+
+// The faint links are the slow part, so they are kept as a picture. While the view moves, a picture of the
+// whole web is stretched to fit; once it stops, the links on screen are drawn sharply again.
+const newPicture = (): Picture => ({ canvas: document.createElement('canvas'), camera: null });
+const wholeWeb = newPicture();
+const sharp = newPicture();
+let lastCamera: Camera | null = null;
+let settleTimer = 0;
+const sameView = (a: Camera | null, b: Camera) => a?.x === b.x && a.y === b.y && a.zoom === b.zoom;
+function forgetPictures() {
+  wholeWeb.camera = sharp.camera = lastCamera = null;
+}
+
+function drawPicture(picture: Picture, from: Camera) {
+  const ratio = pixelRatio();
+  const target = picture.canvas;
+  if (target.width !== canvas.width || target.height !== canvas.height) {
+    target.width = canvas.width;
+    target.height = canvas.height;
+  }
+  const g = target.getContext('2d')!;
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.clearRect(0, 0, width, height);
+  g.strokeStyle = colors.edge;
+  g.lineWidth = 1;
+  g.beginPath();
+  for (const link of graph.links) {
+    const [ax, ay, mx, my, bx, by] = bend(link, from);
+    if (Math.max(ax, bx, mx) < 0 || Math.min(ax, bx, mx) > width) continue;
+    if (Math.max(ay, by, my) < 0 || Math.min(ay, by, my) > height) continue;
+    g.moveTo(ax, ay);
+    g.quadraticCurveTo(mx, my, bx, by);
+  }
+  g.stroke();
+  picture.camera = { ...from };
+}
+
+function drawFaintLinks(moving: boolean) {
+  if (moving && camera.zoom < fitZoom * 2.5 && !sameView(sharp.camera, camera)) {
+    if (!wholeWeb.camera) drawPicture(wholeWeb, fitAll());
+    const from = wholeWeb.camera!;
+    const scale = camera.zoom / from.zoom;
+    const left = toX(from.x) - (width / 2) * scale;
+    const top = toY(from.y) - (height / 2) * scale;
+    context.drawImage(wholeWeb.canvas, left, top, width * scale, height * scale);
+  } else {
+    if (!sameView(sharp.camera, camera)) drawPicture(sharp, camera);
+    context.drawImage(sharp.canvas, 0, 0, width, height);
+  }
+}
+
+/** In a ripple, a dot lights up when the ripple arrives */
+const isLit = (c: Company) => {
+  const { view } = state;
+  if (!litCompanies || pointed.has(c)) return true;
+  if (!litCompanies.has(c)) return false;
+  return view.type !== 'ripple' || spreading > 0.8 || view.degrees.get(c)! < view.step;
+};
+
+function drawDot(c: Company) {
+  const x = toX(c.x);
+  const y = toY(c.y);
+  const size = dotSize(c);
+  if (x < -20 || y < -20 || x > width + 20 || y > height + 20) return;
+  const circle = (radius: number) => {
+    context.beginPath();
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+  };
+  context.globalAlpha = 1;
+  context.fillStyle = colors.background;
+  circle(size + 1.5);
+  context.fill();
+  context.globalAlpha = isLit(c) ? 1 : 0.2;
+  context.fillStyle = colors.sectors[c.sector];
+  circle(size);
+  context.fill();
+  const { view } = state;
+  const chosen =
+    ((view.type === 'company' || view.type === 'ripple') && c === view.company) ||
+    (view.type === 'connect' && c === view.from) ||
+    (view.type === 'path' && (c === view.from || c === view.to));
+  if (c === hovered || chosen || pointed.has(c)) {
+    context.globalAlpha = 1;
+    context.lineWidth = 2;
+    context.strokeStyle = colors.ink;
+    circle(size + 3.5);
+    context.stroke();
+  }
+}
+
+function paint() {
+  const moving = !!lastCamera && !sameView(lastCamera, camera);
+  lastCamera = { ...camera };
+  if (moving) {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(draw, 120);
+  }
+  const ratio = pixelRatio();
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
+
+  const hoverLinks = hovered && !litCompanies ? new Set(hovered.links.values()) : null;
+  context.globalAlpha = litLinks ? 0.05 : hoverLinks ? 0.1 : width < 800 ? 0.13 : 0.24;
+  drawFaintLinks(moving);
+
+  const inFront = (c: Company) =>
+    litCompanies ? litCompanies.has(c) : hoverLinks ? c === hovered || hovered!.links.has(c) : false;
+  for (const c of graph.companies) if (!inFront(c)) drawDot(c);
+  const { view } = state;
+  const strong = litLinks ?? hoverLinks;
+  if (strong) {
+    const many = strong.size > 60;
+    for (const link of strong) {
+      const owner = linkOwner(link);
+      let [ax, ay, mx, my, bx, by] = bend(link);
+      context.globalAlpha = many ? 0.45 : 0.9;
+      if (view.type === 'ripple') {
+        const from = view.degrees.get(link.a)!;
+        const to = view.degrees.get(link.b)!;
+        if (Math.max(from, to) < view.step) context.globalAlpha = 0.12;
+        else if (spreading < 1) {
+          // Draw only the part of the curve the ripple has covered
+          if (from > to) [ax, ay, bx, by] = [bx, by, ax, ay];
+          const t = 1 - (1 - spreading) ** 2;
+          const [nx, ny] = [mx + (bx - mx) * t, my + (by - my) * t];
+          [mx, my] = [ax + (mx - ax) * t, ay + (my - ay) * t];
+          [bx, by] = [mx + (nx - mx) * t, my + (ny - my) * t];
+        }
+      }
+      context.lineWidth = (many ? 0.8 : 1.4) + (link.people.length - 1) * 1.3;
+      context.strokeStyle = owner ? colors.sectors[owner.sector] : colors.ink;
+      context.beginPath();
+      context.moveTo(ax, ay);
+      context.quadraticCurveTo(mx, my, bx, by);
+      context.stroke();
+    }
+  }
+  for (const c of graph.companies) if (inFront(c)) drawDot(c);
+  // Ringed dots go on top so their neighbors don't cover them
+  if (view.type === 'ripple') drawDot(view.company);
+  pointed.forEach(drawDot);
+  drawLabels();
+}
+
+function drawLabels() {
+  const { view, group } = state;
+  const taken: number[][] = [];
+  context.globalAlpha = 1;
+  context.lineJoin = 'round';
+  context.textBaseline = 'middle';
+  context.textAlign = 'center';
+
+  /** Draw text unless it would leave the map or cover another label */
+  const put = (text: string, x: number, y: number, font: string, color: string) => {
+    context.font = font;
+    const half = context.measureText(text).width / 2 + 3;
+    const [left, top, right, bottom] = [x - half, y - 9, x + half, y + 9];
+    if (left < 0 || right > width || top < 0 || bottom > height) return false;
+    if (taken.some((t) => left < t[2] && right > t[0] && top < t[3] && bottom > t[1])) return false;
+    taken.push([left, top, right, bottom]);
+    context.lineWidth = 4;
+    context.strokeStyle = colors.background;
+    context.strokeText(text, x, y);
+    context.fillStyle = color;
+    context.fillText(text, x, y);
+    return true;
+  };
+
+  const named = new Set<Company>();
+  const nameCompany = (c: Company, bold = false) => {
+    if (named.has(c)) return;
+    named.add(c);
+    const x = toX(c.x);
+    const y = toY(c.y);
+    if (x < 0 || y < 0 || x > width || y > height) return;
+    const offset = dotSize(c) + 12;
+    const font = `${bold ? 650 : 500} 13px ${bodyFont}`;
+    if (!put(c.name, x, y - offset, font, colors.ink)) put(c.name, x, y + offset, font, colors.ink);
+  };
+  pointed.forEach((c) => c !== hovered && nameCompany(c, true));
+  if (view.type === 'company' || view.type === 'ripple') nameCompany(view.company, true);
+  if (view.type === 'connect' && view.from) nameCompany(view.from, true);
+  if (view.type === 'path') (view.route ?? [view.from, view.to]).forEach((c) => nameCompany(c, true));
+  if (view.type === 'person') litCompanies?.forEach((c) => nameCompany(c, true));
+
+  const sectorFont = `650 ${wide ? 14 : 13}px ${bodyFont}`;
+  for (const cluster of clusters) {
+    if (!cluster.size) continue;
+    const full = wide && width >= 800 ? SECTORS[cluster.sector] : SHORT_SECTORS[cluster.sector];
+    const short = SHORT_SECTORS[cluster.sector];
+    const above = toY(cluster.top) - 16;
+    const below = toY(cluster.bottom) + 16;
+    const [near, far, step] = cluster.above ? [above, below, -18] : [below, above, 18];
+    const color = !litCompanies || group === cluster.sector ? colors.ink : colors.soft;
+    /** Label the cluster if there is room at this height, keeping labels on the map when only just off it */
+    const label = (text: string, y: number) => {
+      context.font = sectorFont;
+      const half = context.measureText(text).width / 2 + 5;
+      let x = toX(cluster.centerX);
+      if (cluster.side) x = cluster.side < 0 ? toX(cluster.left) - half - 3 : toX(cluster.right) + half + 3;
+      else if (x < -80 || x > width + 80) return true;
+      const nearX = Math.min(width - half, Math.max(half, x));
+      const nearY = Math.min(height - 12, Math.max(12, y));
+      if (Math.abs(nearX - x) >= 60 || Math.abs(nearY - y) >= 60) return true;
+      return put(text, nearX, nearY, sectorFont, color);
+    };
+    if (cluster.side) label(short, toY(cluster.centerY));
+    else
+      void (
+        label(full, near) ||
+        label(short, near) ||
+        label(short, near + step) ||
+        (height > 220 && label(short, far))
+      );
+  }
+
+  const zoomedIn = camera.zoom / fitZoom > 1.7;
+  if (view.type === 'ripple') {
+    // Name the newest ring when it is small enough to read
+    const ring = graph.ranked.filter((c) => view.degrees.get(c) === view.step);
+    if (spreading === 1 && (zoomedIn || ring.length <= 20)) ring.forEach((c) => nameCompany(c));
+  } else if (zoomedIn || (litCompanies && view.type !== 'home'))
+    for (const c of graph.ranked) if (!litCompanies || litCompanies.has(c)) nameCompany(c);
+}
+
+// ---- Camera
+
+/** The view that shows a set of companies */
+function frame(companies: Iterable<Company>, maxZoom: number): Camera {
+  const xs = [...companies].map((c) => c.x);
+  const ys = [...companies].map((c) => c.y);
+  const [left, right] = [Math.min(...xs), Math.max(...xs)];
+  const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
+  const marginX = width < height ? 84 : Math.min(90, width * 0.09);
+  const marginY = Math.min(48, Math.max(28, height * 0.12));
+  return {
+    x: (left + right) / 2,
+    y: (top + bottom) / 2,
+    zoom: Math.min(
+      maxZoom,
+      (width - 2 * marginX) / (right - left + 20),
+      (height - 2 * marginY) / (bottom - top + 20),
+    ),
+  };
+}
+const fitAll = () => frame(graph.companies, 3);
+
+let flight = 0;
+function flyTo(target: Camera) {
+  cancelAnimationFrame(flight);
+  if (reducedMotion.matches) {
+    camera = target;
+    draw();
+    return;
+  }
+  const from = { ...camera };
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, Math.max(0, (now - start) / 450));
+    const eased = 1 - (1 - t) ** 3;
+    camera = {
+      x: from.x + (target.x - from.x) * eased,
+      y: from.y + (target.y - from.y) * eased,
+      zoom: from.zoom * (target.zoom / from.zoom) ** eased,
+    };
+    draw();
+    if (t < 1) flight = requestAnimationFrame(step);
+  };
+  flight = requestAnimationFrame(step);
+}
+function zoomAt(px: number, py: number, factor: number) {
+  cancelAnimationFrame(flight);
+  const zoom = Math.min(fitZoom * 14, Math.max(fitZoom * 0.6, camera.zoom * factor));
+  const x = (px - width / 2) / camera.zoom + camera.x;
+  const y = (py - height / 2) / camera.zoom + camera.y;
+  camera = { zoom, x: x - (px - width / 2) / zoom, y: y - (py - height / 2) / zoom };
+  draw();
+}
+/** Move only if something highlighted is out of sight */
+export function reveal() {
+  if (!litCompanies || state.view.type === 'home') return;
+  const edge = 24;
+  const { view } = state;
+  const subject = view.type === 'ripple' ? [...view.degrees.keys()] : [...litCompanies];
+  const hidden = subject.some((c) => {
+    const x = toX(c.x);
+    const y = toY(c.y);
+    return x < edge || y < edge || x > width - edge || y > height - edge;
+  });
+  if (hidden) flyTo(frame(subject, fitZoom * 2.5));
+}
+/** Lay the map out again after the list changes */
+export function resetMap() {
+  layout(!!wide);
+  forgetPictures();
+  camera = fitAll();
+  fitZoom = camera.zoom;
+}
+function resize() {
+  const box = stage.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const wasFitted = !width || Math.abs(camera.zoom - fitZoom) < 0.001;
+  width = box.width;
+  height = box.height;
+  canvas.width = Math.round(width * pixelRatio());
+  canvas.height = Math.round(height * pixelRatio());
+  if (width >= height !== wide) {
+    wide = width >= height;
+    resetMap();
+  } else {
+    forgetPictures();
+    const fitted = fitAll();
+    fitZoom = fitted.zoom;
+    if (wasFitted) camera = fitted;
+  }
+  paint();
+}
+
+// ---- Pointer
+
+function nearest(px: number, py: number, reach: number): Company | null {
+  let found: Company | null = null;
+  let closest = reach;
+  for (const c of graph.companies) {
+    const distance = Math.hypot(toX(c.x) - px, toY(c.y) - py) - dotSize(c);
+    if (distance < closest) {
+      closest = distance;
+      found = c;
+    }
+  }
+  return found;
+}
+
+/** Show where companies are on the map while their names are pointed at in the panel */
+export function pointAt(companies: Company[]) {
+  const onList = companies.filter((c) => graph.companies.includes(c));
+  pointed = new Set(onList);
+  const [c] = onList;
+  const x = c && toX(c.x);
+  const y = c && toY(c.y);
+  const inSight = c && x > 0 && y > 0 && x < width && y < height;
+  if (onList.length === 1 && inSight) setHover(c, [x, y]);
+  else setHover(null);
+  draw();
+}
+
+export function setHover(c: Company | null, point?: [number, number]) {
+  if (c !== hovered) {
+    hovered = c;
+    canvas.classList.toggle('hot', !!c);
+    draw();
+    if (c) {
+      const { view } = state;
+      const link = view.type === 'company' ? view.company.links.get(c) : null;
+      tip.replaceChildren(
+        el('b', {}, c.name),
+        link && view.type === 'company'
+          ? `Shares ${link.people.map((p) => p.name).join(', ')} with ${view.company.name}`
+          : view.type === 'ripple' && view.degrees.get(c)
+            ? `${plural(view.degrees.get(c)!, 'degree')} from ${view.company.name}`
+            : c.links.size
+              ? `Shares directors with ${plural(c.links.size, 'company', 'companies')}`
+              : 'Shares no directors with the others',
+      );
+    }
+  }
+  tip.hidden = !c;
+  if (!c || !point) return;
+  const [x, y] = point;
+  tip.style.left = Math.max(6, Math.min(width - tip.offsetWidth - 6, x + 14)) + 'px';
+  tip.style.top = (y + tip.offsetHeight + 20 > height ? y - tip.offsetHeight - 12 : y + 16) + 'px';
+}
+
+function listen() {
+  const at = (e: MouseEvent): [number, number] => {
+    const box = canvas.getBoundingClientRect();
+    return [e.clientX - box.left, e.clientY - box.top];
+  };
+  const touches = new Map<number, [number, number]>();
+  let moved = 0;
+  let spread = 0;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    cancelAnimationFrame(flight);
+    canvas.setPointerCapture(e.pointerId);
+    if (!touches.size) moved = 0;
+    touches.set(e.pointerId, at(e));
+    spread = 0;
+    setHover(null);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const now = at(e);
+    const before = touches.get(e.pointerId);
+    if (!before) {
+      if (e.pointerType === 'mouse') setHover(nearest(...now, 8), now);
+      return;
+    }
+    moved += Math.hypot(now[0] - before[0], now[1] - before[1]);
+    touches.set(e.pointerId, now);
+    if (touches.size === 2) {
+      const [a, b] = [...touches.values()];
+      const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (spread) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, distance / spread);
+      spread = distance;
+      moved = 99;
+    } else if (moved > 5) {
+      canvas.classList.add('drag');
+      camera.x -= (now[0] - before[0]) / camera.zoom;
+      camera.y -= (now[1] - before[1]) / camera.zoom;
+      draw();
+    }
+  });
+  const lift = (e: PointerEvent) => {
+    if (!touches.delete(e.pointerId)) return;
+    spread = 0;
+    if (touches.size) return;
+    canvas.classList.remove('drag');
+    if (e.type !== 'pointerup' || moved > 5) return;
+    const c = nearest(...at(e), e.pointerType === 'mouse' ? 8 : 18);
+    if (c) choose(c);
+    else if (state.view.type !== 'home' && state.view.type !== 'connect') goHome();
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('pointerleave', () => setHover(null));
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      setHover(null);
+      const amount = Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 16 : 1)));
+      zoomAt(...at(e), Math.exp(-amount * (e.ctrlKey ? 0.012 : 0.004)));
+    },
+    { passive: false },
+  );
+  $('zin').addEventListener('click', () => {
+    // The middle of the web is empty, so zoom toward the chosen company or the closest dot
+    const { view } = state;
+    const target =
+      view.type === 'company' || view.type === 'ripple'
+        ? view.company
+        : nearest(width / 2, height / 2, Infinity);
+    if (target) zoomAt(toX(target.x), toY(target.y), 1.5);
+  });
+  $('zout').addEventListener('click', () => zoomAt(width / 2, height / 2, 1 / 1.5));
+  $('fit').addEventListener('click', () => flyTo(fitAll()));
+}
+
+/** Read the page's colours and font again, then redraw */
+export function restyleMap() {
+  readColors();
+  draw();
+}
+
+export function startMap() {
+  readColors();
+  listen();
+  resize();
+  // Labels are drawn on the canvas, so they need a redraw once the font arrives
+  void Promise.all([500, 650].map((w) => document.fonts.load(`${w} 13px ${bodyFont}`, 'Aa'))).then(
+    restyleMap,
+  );
+  new ResizeObserver(resize).observe(stage);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleMap);
+}

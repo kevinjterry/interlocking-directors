@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Interlocking Directors: The network behind America’s biggest companies</title>
+    <meta
+      name="description"
+      content="Explore how large US companies connect through shared directors. Click a company to see its board, search for a person, or find the shortest chain between two companies."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Interlocking Directors" />
+    <meta property="og:description" content="The network behind America’s biggest companies." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="app">
+    <header>
+      <div class="brand">
+        <h1>Interlocking Directors</h1>
+        <p>The network behind America’s biggest companies.</p>
+      </div>
+      <button id="connect">Connect two companies</button>
+      <select id="list" aria-label="Company list">
+        <option value="all">All companies</option>
+        <option value="sp">S&amp;P 500</option>
+        <option value="f">Fortune 500</option>
+        <option value="top">Top 100 by value</option>
+      </select>
+      <select id="sector" aria-label="Highlight a sector or group">
+        <option value="">All sectors</option>
+      </select>
+      <div class="find">
+        <input
+          id="q"
+          type="search"
+          placeholder="Company or person"
+          aria-label="Find a company or person"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="hits"
+          aria-autocomplete="list"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <ul id="hits" class="hits" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <a id="sourcelink" href="./sources.html">Sources</a>
+    </header>
+    <main id="stage">
+      <canvas
+        id="web"
+        role="img"
+        aria-label="Network of large US companies. Lines join companies that share a director. The lists beside it hold the same information."
+      ></canvas>
+      <div id="tip" hidden></div>
+      <div id="zoom">
+        <button id="zin" aria-label="Zoom in">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></button
+        ><button id="zout" aria-label="Zoom out">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg></button
+        ><button id="fit" aria-label="Show everything">Fit</button>
+      </div>
+    </main>
+    <section id="facts" aria-label="Facts about the network">
+      <p id="fact"></p>
+      <div id="factnav">
+        <button id="prev" aria-label="Previous fact">
+          <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" /></svg></button
+        ><button id="pause" aria-label="Pause facts">
+          <svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10" /></svg></button
+        ><button id="next" aria-label="Next fact">
+          <svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+      </div>
+    </section>
+    <aside id="panel" aria-label="Details"></aside>
+    <noscript
+      >This map needs JavaScript. The sources and data are described in the project’s README.</noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

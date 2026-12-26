@@ -1,0 +1,18 @@
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+*.log
+
+# Private: the contact address sent to the SEC, and any local settings
+.sec_contact
+.env*
+.claude/
+.railway/
+
+# Downloaded or rebuilt by the scripts
+data/raw/
+data/directors.json
+
+# Rankings that belong to other publishers. See "Company lists" in the README.
+data/lists/

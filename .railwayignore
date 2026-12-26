@@ -1,0 +1,12 @@
+# Only what the website build needs is uploaded. Everything else stays on this computer.
+/*
+!/src
+!/public
+!/tools
+!/index.html
+!/sources.html
+!/404.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vite.config.ts
