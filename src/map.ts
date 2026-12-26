@@ -181,6 +181,109 @@ function drawPicture(picture: Picture, from: Camera) {
   picture.camera = { ...from };
 }
 
+// ---- Pulses: now and then, a faint one travels along a link. Only on the overview, while nothing is pointed at
+// or chosen.
+
+const PULSE_TIME = 670;
+const PULSE_GAP = 900;
+let pulse: { link: Link; forward: boolean; start: number } | null = null;
+let pulseTimer = 0;
+let pulsesPaused = false;
+
+const mayPulse = () =>
+  !pulsesPaused &&
+  !reducedMotion.matches &&
+  !document.hidden &&
+  !litCompanies &&
+  !hovered &&
+  !pointed.size &&
+  state.view.type === 'home';
+
+export function pausePulses(paused: boolean) {
+  pulsesPaused = paused;
+  draw();
+}
+/** Called after every drawing: keeps a pulse moving, or lines up the next one. Between pulses the map rests. */
+function continuePulse() {
+  if (!mayPulse()) {
+    clearTimeout(pulseTimer);
+    pulseTimer = 0;
+    if (pulse) draw();
+    pulse = null;
+  } else if (pulse) {
+    if (performance.now() - pulse.start > PULSE_TIME * 1.8) pulse = null;
+    draw();
+  } else {
+    pulseTimer ||= setTimeout(() => {
+      pulseTimer = 0;
+      if (mayPulse()) startPulse();
+      draw();
+    }, PULSE_GAP);
+  }
+}
+function startPulse() {
+  const inSight = (c: Company) => {
+    const [x, y] = [toX(c.x), toY(c.y)];
+    return x > 0 && y > 0 && x < width && y < height;
+  };
+  for (let i = 0; i < 40; i++) {
+    const link = graph.links[Math.floor(Math.random() * graph.links.length)];
+    if (!link || !inSight(link.a) || !inSight(link.b)) continue;
+    // Short links are hidden under the dots around them
+    const length = Math.hypot(link.a.x - link.b.x, link.a.y - link.b.y) * camera.zoom;
+    if (length < Math.min(width, height) * 0.3) continue;
+    pulse = { link, forward: Math.random() < 0.5, start: performance.now() };
+    return;
+  }
+}
+/** The trail goes under the dots, and the ring where it lands goes over them */
+function drawPulse(part: 'trail' | 'ring') {
+  if (!pulse || (part === 'ring' && performance.now() - pulse.start < PULSE_TIME)) return;
+  const { link, forward } = pulse;
+  let [ax, ay, mx, my, bx, by] = bend(link);
+  if (!forward) [ax, ay, bx, by] = [bx, by, ax, ay];
+  const raw = Math.max(0, performance.now() - pulse.start) / PULSE_TIME;
+  const t = Math.min(1, raw);
+  // Sets off gently, hurries through the middle and slows as it arrives
+  const head = t < 0.5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3;
+  const point = (p: number) => [
+    (1 - p) ** 2 * ax + 2 * p * (1 - p) * mx + p * p * bx,
+    (1 - p) ** 2 * ay + 2 * p * (1 - p) * my + p * p * by,
+  ];
+  const after = Math.min(1, Math.max(0, (raw - 1) / 0.8));
+  const opened = 1 - (1 - after) ** 3;
+  const fade = Math.min(1, t / 0.2) * (1 - after) ** 2;
+  context.strokeStyle = context.fillStyle = colors.soft;
+  context.lineCap = 'round';
+  const strength = 0.4;
+  // The path behind it glows faintly, with a brighter tail near the head
+  const steps = 24;
+  for (let i = 0; part === 'trail' && i < steps; i++) {
+    const [p, q] = [(head * i) / steps, (head * (i + 1)) / steps];
+    context.globalAlpha = strength * fade * (0.3 + 0.7 * (i / steps) ** 2);
+    context.lineWidth = 1 + 0.8 * (i / steps) ** 2;
+    context.beginPath();
+    context.moveTo(...(point(p) as [number, number]));
+    context.lineTo(...(point(q) as [number, number]));
+    context.stroke();
+  }
+  if (part === 'trail' && raw < 1) {
+    context.globalAlpha = strength * fade;
+    context.beginPath();
+    context.arc(...(point(head) as [number, number]), 2.4, 0, 2 * Math.PI);
+    context.fill();
+  } else if (part === 'ring') {
+    // A ring opens around the company it reached
+    const end = forward ? link.b : link.a;
+    context.globalAlpha = strength * fade;
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.arc(toX(end.x), toY(end.y), dotSize(end) + 2 + 7 * opened, 0, 2 * Math.PI);
+    context.stroke();
+  }
+  context.lineCap = 'butt';
+}
+
 function drawFaintLinks(moving: boolean) {
   if (moving && camera.zoom < fitZoom * 2.5 && !sameView(sharp.camera, camera)) {
     if (!wholeWeb.camera) drawPicture(wholeWeb, fitAll());
@@ -248,6 +351,7 @@ function paint() {
   const hoverLinks = hovered && !litCompanies ? new Set(hovered.links.values()) : null;
   context.globalAlpha = litLinks ? 0.05 : hoverLinks ? 0.1 : width < 800 ? 0.13 : 0.24;
   drawFaintLinks(moving);
+  drawPulse('trail');
 
   const inFront = (c: Company) =>
     litCompanies ? litCompanies.has(c) : hoverLinks ? c === hovered || hovered!.links.has(c) : false;
@@ -285,7 +389,9 @@ function paint() {
   // Ringed dots go on top so their neighbors don't cover them
   if (view.type === 'ripple') drawDot(view.company);
   pointed.forEach(drawDot);
+  drawPulse('ring');
   drawLabels();
+  continuePulse();
 }
 
 function drawLabels() {
@@ -608,4 +714,5 @@ export function startMap() {
   );
   new ResizeObserver(resize).observe(stage);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleMap);
+  document.addEventListener('visibilitychange', draw);
 }

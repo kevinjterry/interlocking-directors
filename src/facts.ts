@@ -14,6 +14,7 @@ import {
   LISTS,
   type ListKey,
 } from './graph.ts';
+import { pausePulses } from './map.ts';
 import { companyHash, go, goHome, pathHash, state } from './state.ts';
 
 interface Fact {
@@ -263,7 +264,8 @@ export function restartFacts() {
 }
 function setPaused(value: boolean) {
   paused = value;
-  $('pause').setAttribute('aria-label', value ? 'Play facts' : 'Pause facts');
+  pausePulses(value);
+  $('pause').setAttribute('aria-label', value ? 'Play facts and animation' : 'Pause facts and animation');
   $('pause')
     .querySelector('path')!
     .setAttribute('d', value ? 'M5 3v10l8-5z' : 'M5 3v10M11 3v10');
