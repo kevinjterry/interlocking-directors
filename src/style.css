@@ -93,6 +93,10 @@ select {
   border: 0;
   border-radius: 8px;
 }
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
 select {
   appearance: none;
   padding-right: 32px;

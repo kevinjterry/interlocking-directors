@@ -14,5 +14,5 @@ __pycache__/
 data/raw/
 data/directors.json
 
-# Rankings that belong to other publishers. See "Company lists" in the README.
+# Rankings that belong to other publishers. The sources page links to them.
 data/lists/
