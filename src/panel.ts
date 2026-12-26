@@ -422,6 +422,13 @@ function overview(): Content {
     : shown.length
       ? `${GROUPS[group]}: ${share} share a director`
       : `${GROUPS[group]}: none on this list`;
+  const most = connectors[0]?.seats.length ?? 0;
+  const one = connectors.length === 1;
+  const together = links.length
+    ? ` Together, ${plural(connectors.length, 'director')} with ${most > 2 ? `2 to ${most}` : 2} seats each form ${plural(links.length, 'link')}` +
+      `${all ? `, chaining ${main.size} companies into one web` : ''}.`
+    : '';
+  const summary = one ? ` One director with ${most} seats forms ${plural(links.length, 'link')}.` : together;
   const tabButton = (key: typeof tab, text: string) =>
     button(
       text,
@@ -447,11 +454,7 @@ function overview(): Content {
         {},
         'These are the US companies among the world’s 100 largest arms sellers in 2025, as ranked by the research institute SIPRI. For some, such as Amphenol and Eaton, defense is a small part of sales. Colors still show each company’s sector.',
       ),
-    el(
-      'p',
-      { class: 'lead' },
-      `A line means one person sits on both boards. No single person links them all: it’s ${plural(connectors.length, 'director')} with 2 to ${connectors[0]?.seats.length ?? 2} seats each, making ${plural(links.length, 'link')}${all ? ` that chain ${main.size} companies into one web` : ''}.`,
-    ),
+    el('p', { class: 'lead' }, `A line means one person sits on both boards.${summary}`),
     el(
       'p',
       {},
