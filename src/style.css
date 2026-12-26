@@ -8,17 +8,17 @@
   --rule: light-dark(#e2e2e2, #363636);
   --wash: light-dark(#f3f3f3, #262626);
   --edge: light-dark(#8a8a8a, #8f8f8f);
-  --s0: light-dark(#257de0, #338ced);
-  --s1: light-dark(#f47230, #e76624);
-  --s2: light-dark(#007fa3, #1fa3c9);
-  --s3: light-dark(#96540f, #b5701f);
-  --s4: light-dark(#00b894, #00a888);
-  --s5: light-dark(#a02c9a, #c65fc0);
-  --s6: light-dark(#f2a600, #d28e05);
-  --s7: light-dark(#ee7fac, #e24d8b);
-  --s8: light-dark(#008a17, #0aac23);
-  --s9: light-dark(#6a4ce2, #9887ef);
-  --s10: light-dark(#ec4647, #eb6263);
+  --s0: light-dark(#3d7fcf, #498ddc);
+  --s1: light-dark(#e67d4c, #da7142);
+  --s2: light-dark(#2f7d9b, #46a1c0);
+  --s3: light-dark(#8e5829, #ad743a);
+  --s4: light-dark(#44b496, #3ea489);
+  --s5: light-dark(#973d91, #bd6ab7);
+  --s6: light-dark(#e8aa47, #c9923d);
+  --s7: light-dark(#e388ab, #d55d8b);
+  --s8: light-dark(#2f8632, #3ea842);
+  --s9: light-dark(#6957ce, #988be0);
+  --s10: light-dark(#dd5955, #de6e6d);
 }
 * {
   box-sizing: border-box;
@@ -453,9 +453,9 @@ ul.list li {
 }
 .dot {
   flex: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
   background: var(--c);
 }
 .also {

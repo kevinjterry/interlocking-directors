@@ -1,13 +1,18 @@
-// Where each dot goes: one cluster per sector around a ring, with well-connected companies drifting inward.
+// Where each company goes: one block per sector around a ring, on a grid, with the best connected in the middle.
 import { SECTORS, type Company } from './data.ts';
 import { graph } from './graph.ts';
+
+/** A company's square has the area of a circle of its radius. This is half its side, for a radius of 1. */
+export const HALF_SIDE = Math.sqrt(Math.PI) / 2;
+/** The width of a grid cell, just larger than the biggest square */
+const CELL = 19;
 
 export interface Cluster {
   sector: number;
   size: number;
   x: number;
   y: number;
-  /** The box its dots ended up in, for placing the label */
+  /** The box its squares ended up in, for placing the label */
   left: number;
   right: number;
   top: number;
@@ -20,78 +25,40 @@ export interface Cluster {
 }
 export let clusters: Cluster[] = [];
 
-const STEPS = 260;
-
 export function layout(wide: boolean) {
-  const { companies, links } = graph;
+  const { companies } = graph;
   const members = SECTORS.map((_, sector) => companies.filter((c) => c.sector === sector));
-  const scale = Math.sqrt(companies.length / 500);
-  const radiusX = (wide ? 345 : 225) * scale;
-  const radiusY = (wide ? 225 : 330) * scale;
+  const scale = Math.sqrt(companies.length / 500) + 0.05;
+  const radiusX = (wide ? 365 : 235) * scale;
+  const radiusY = (wide ? 235 : 350) * scale;
   const centers = placeAroundEllipse(
     members.map((m) => (m.length ? Math.sqrt(m.length) + 1.2 : 0)),
     radiusX,
     radiusY,
   );
-
-  // Start each cluster as a spiral, best connected in the middle
-  members.forEach((list, sector) =>
+  members.forEach((list, sector) => {
+    // Every sector sits on the same grid, so rows and columns line up across the map
+    const column = Math.round(centers[sector].x / CELL);
+    const row = Math.round(centers[sector].y / CELL);
+    const cells = cellsFromMiddle(list.length);
     list
-      .toSorted((a, b) => b.links.size - a.links.size)
+      .toSorted((a, b) => b.links.size - a.links.size || a.name.localeCompare(b.name))
       .forEach((c, i) => {
-        const angle = i * 2.39996;
-        const distance = 8 * Math.sqrt(i);
-        c.x = centers[sector].x + distance * Math.cos(angle);
-        c.y = centers[sector].y + distance * Math.sin(angle);
-      }),
-  );
-
-  const row = companies.slice();
-  const reach = 2 * Math.max(...companies.map((c) => c.radius)) + 16;
-  for (let step = 0; step < STEPS; step++) {
-    const cool = 1 - step / STEPS;
-    // Links pull gently
-    for (const { a, b } of links) {
-      const dx = (b.x - a.x) * 0.0022 * cool;
-      const dy = (b.y - a.y) * 0.0022 * cool;
-      a.x += dx;
-      a.y += dy;
-      b.x -= dx;
-      b.y -= dy;
-    }
-    // Clusters hold together, with unconnected companies on the outside
-    for (const c of companies) {
-      const out = c.links.size ? 1 : 1.12;
-      const pull = 0.035 * (cool + 0.15);
-      c.x += (centers[c.sector].x * out - c.x) * pull;
-      c.y += (centers[c.sector].y * out - c.y) * pull;
-    }
-    separate(row, reach);
-  }
+        c.x = (column + cells[i][0]) * CELL;
+        c.y = (row + cells[i][1]) * CELL;
+      });
+  });
   clusters = members.map((list, sector) => measure(list, sector, centers[sector], wide, radiusY));
 }
 
-/** Push overlapping dots apart. Sorted by x, each dot only needs comparing with the few beside it. */
-function separate(row: Company[], reach: number) {
-  row.sort((a, b) => a.x - b.x);
-  for (let i = 0; i < row.length; i++) {
-    for (let j = i + 1; j < row.length; j++) {
-      const a = row[i];
-      const b = row[j];
-      const dx = b.x - a.x;
-      if (dx > reach) break;
-      const dy = b.y - a.y;
-      const gap = a.radius + b.radius + (a.sector === b.sector ? 4 : 16);
-      if (Math.abs(dx) > gap || Math.abs(dy) > gap) continue;
-      const distance = Math.hypot(dx, dy) || 0.01;
-      if (distance >= gap) continue;
-      const push = ((gap - distance) / distance) * 0.42;
-      a.x -= dx * push;
-      a.y -= dy * push;
-      b.x += dx * push;
-      b.y += dy * push;
-    }
-  }
+/** The closest cells to the middle of a grid, nearest first */
+function cellsFromMiddle(count: number): [number, number][] {
+  const reach = Math.ceil(Math.sqrt(count));
+  const cells: [number, number][] = [];
+  for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) cells.push([x, y]);
+  return cells
+    .sort((a, b) => Math.hypot(...a) - Math.hypot(...b) || Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]))
+    .slice(0, count);
 }
 
 /** Centers spaced along the ellipse by arc length, so each gets room in proportion to its weight */

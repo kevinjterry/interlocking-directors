@@ -33,7 +33,7 @@ The site is plain TypeScript with no framework. It loads one data file, `public/
 |---|---|
 | `src/data.ts` | Reads the data file |
 | `src/graph.ts` | Links, distances and routes |
-| `src/layout.ts`, `src/map.ts` | Placing and drawing the dots |
+| `src/layout.ts`, `src/map.ts` | Placing and drawing the squares |
 | `src/panel.ts`, `src/search.ts` | The side panel and search boxes |
 | `src/ripple.ts` | The ripple's controls |
 | `src/facts.ts` | The rotating facts |

@@ -2,7 +2,7 @@
 import { SECTORS, SHORT_SECTORS, type Company, type Link } from './data.ts';
 import { $, el, plural } from './dom.ts';
 import { EXECUTIVE, executiveSeats, graph, groupLinks, inGroup } from './graph.ts';
-import { clusters, layout } from './layout.ts';
+import { clusters, HALF_SIDE, layout } from './layout.ts';
 import { choose, goHome, state } from './state.ts';
 
 interface Camera {
@@ -42,8 +42,7 @@ let rippleFrame = 0;
 const pixelRatio = () => Math.min(2, devicePixelRatio || 1);
 const toX = (x: number, c = camera) => (x - c.x) * c.zoom + width / 2;
 const toY = (y: number, c = camera) => (y - c.y) * c.zoom + height / 2;
-const dotSize = (c: Company) =>
-  c.radius * (camera.zoom / fitZoom) ** 0.55 * Math.min(1.15, Math.max(0.62, fitZoom));
+const dotSize = (c: Company) => c.radius * (camera.zoom / fitZoom) ** 0.55 * Math.min(1.15, fitZoom);
 
 function readColors() {
   bodyFont = getComputedStyle(document.body).fontFamily;
@@ -236,6 +235,12 @@ function startPulse() {
     return;
   }
 }
+/** Add a square, its corners slightly rounded, with about the same area as a circle of this radius */
+function square(x: number, y: number, radius: number) {
+  const half = radius * HALF_SIDE;
+  context.roundRect(x - half, y - half, 2 * half, 2 * half, half * 0.36);
+}
+
 /** The trail goes under the dots, and the ring where it lands goes over them */
 function drawPulse(part: 'trail' | 'ring') {
   if (!pulse || (part === 'ring' && performance.now() - pulse.start < PULSE_TIME)) return;
@@ -270,7 +275,7 @@ function drawPulse(part: 'trail' | 'ring') {
   if (part === 'trail' && raw < 1) {
     context.globalAlpha = strength * fade;
     context.beginPath();
-    context.arc(...(point(head) as [number, number]), 2.4, 0, 2 * Math.PI);
+    square(...(point(head) as [number, number]), 2.4);
     context.fill();
   } else if (part === 'ring') {
     // A ring opens around the company it reached
@@ -278,7 +283,7 @@ function drawPulse(part: 'trail' | 'ring') {
     context.globalAlpha = strength * fade;
     context.lineWidth = 1.5;
     context.beginPath();
-    context.arc(toX(end.x), toY(end.y), dotSize(end) + 2 + 7 * opened, 0, 2 * Math.PI);
+    square(toX(end.x), toY(end.y), dotSize(end) + 2 + 7 * opened);
     context.stroke();
   }
   context.lineCap = 'butt';
@@ -311,17 +316,17 @@ function drawDot(c: Company) {
   const y = toY(c.y);
   const size = dotSize(c);
   if (x < -20 || y < -20 || x > width + 20 || y > height + 20) return;
-  const circle = (radius: number) => {
+  const outline = (radius: number) => {
     context.beginPath();
-    context.arc(x, y, radius, 0, 2 * Math.PI);
+    square(x, y, radius);
   };
   context.globalAlpha = 1;
   context.fillStyle = colors.background;
-  circle(size + 1.5);
+  outline(size + Math.min(1.5, 1.3 * fitZoom));
   context.fill();
   context.globalAlpha = isLit(c) ? 1 : 0.2;
   context.fillStyle = colors.sectors[c.sector];
-  circle(size);
+  outline(size);
   context.fill();
   const { view } = state;
   const chosen =
@@ -332,7 +337,7 @@ function drawDot(c: Company) {
     context.globalAlpha = 1;
     context.lineWidth = 2;
     context.strokeStyle = colors.ink;
-    circle(size + 3.5);
+    outline(size + 3.5);
     context.stroke();
   }
 }
@@ -429,11 +434,17 @@ function drawLabels() {
     const font = `${bold ? 650 : 500} 13px ${bodyFont}`;
     if (!put(c.name, x, y - offset, font, colors.ink)) put(c.name, x, y + offset, font, colors.ink);
   };
-  pointed.forEach((c) => c !== hovered && nameCompany(c, true));
-  if (view.type === 'company' || view.type === 'ripple') nameCompany(view.company, true);
-  if (view.type === 'connect' && view.from) nameCompany(view.from, true);
-  if (view.type === 'path') (view.route ?? [view.from, view.to]).forEach((c) => nameCompany(c, true));
-  if (view.type === 'person') litCompanies?.forEach((c) => nameCompany(c, true));
+  // The companies in question come first, and no label may cover their squares
+  const main = new Set([...pointed].filter((c) => c !== hovered));
+  if (view.type === 'company' || view.type === 'ripple') main.add(view.company);
+  if (view.type === 'connect' && view.from) main.add(view.from);
+  if (view.type === 'path') (view.route ?? [view.from, view.to]).forEach((c) => main.add(c));
+  if (view.type === 'person') litCompanies?.forEach((c) => main.add(c));
+  for (const c of main) {
+    const half = dotSize(c) + 2;
+    taken.push([toX(c.x) - half, toY(c.y) - half, toX(c.x) + half, toY(c.y) + half]);
+  }
+  main.forEach((c) => nameCompany(c, true));
 
   const sectorFont = `650 ${wide ? 14 : 13}px ${bodyFont}`;
   for (const cluster of clusters) {
@@ -445,7 +456,7 @@ function drawLabels() {
     const [near, far, step] = cluster.above ? [above, below, -18] : [below, above, 18];
     const color = !litCompanies || group === cluster.sector ? colors.ink : colors.soft;
     /** Label the cluster if there is room at this height, keeping labels on the map when only just off it */
-    const label = (text: string, y: number) => {
+    const label = (text: string, y: number, mayCover = true) => {
       context.font = sectorFont;
       const half = context.measureText(text).width / 2 + 5;
       let x = toX(cluster.centerX);
@@ -454,11 +465,17 @@ function drawLabels() {
       const nearX = Math.min(width - half, Math.max(half, x));
       const nearY = Math.min(height - 12, Math.max(12, y));
       if (Math.abs(nearX - x) >= 60 || Math.abs(nearY - y) >= 60) return true;
+      const covers = (c: Company) =>
+        Math.abs(toX(c.x) - nearX) < half - 4 + dotSize(c) && Math.abs(toY(c.y) - nearY) < 7 + dotSize(c);
+      if (!mayCover && graph.companies.some(covers)) return false;
       return put(text, nearX, nearY, sectorFont, color);
     };
     if (cluster.side) label(short, toY(cluster.centerY));
     else
       void (
+        label(full, near, false) ||
+        label(short, near, false) ||
+        label(short, near + step, false) ||
         label(full, near) ||
         label(short, near) ||
         label(short, near + step) ||

@@ -99,7 +99,7 @@ export function useList(boards: Boards, list: ListKey) {
       }
     });
   }
-  for (const c of graph.companies) c.radius = c.links.size ? 3.4 + 1.75 * Math.sqrt(c.links.size) : 3;
+  for (const c of graph.companies) c.radius = c.links.size ? 3 + 1.65 * Math.sqrt(c.links.size) : 2.6;
   graph.ranked = graph.companies.toSorted((a, b) => b.links.size - a.links.size || byName(a, b));
   graph.connectors = graph.people
     .filter((p) => p.seats.length > 1)

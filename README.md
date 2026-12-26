@@ -1,11 +1,11 @@
 # Interlocking Directors
 
-![The map, with each company as a dot colored by sector and a line for every shared director](docs/screenshot.png)
+![The map, with each company as a square colored by sector and a line for every shared director](docs/screenshot.png)
 
 An interactive map showing how major US companies connect through shared board members, known as
 [interlocking directorates](https://en.wikipedia.org/wiki/Interlocking_directorate).
 
-Each dot is a company, and every line means the same person sits on both boards. Click any company to see its
+Each square is a company, and every line means the same person sits on both boards. Click any company to see its
 board, search for a specific person, find the shortest path between two companies, or watch a company's reach
 ripple outward. You can also filter by sector, defense contractors, same-industry ties, or connections made by
 a company's own executives.

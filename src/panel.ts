@@ -216,7 +216,7 @@ function connectPanel({ from }: Extract<View, { type: 'connect' }>): Content {
     el(
       'p',
       {},
-      'Find the shortest chain of shared directors between them. Search, or click dots in the web.',
+      'Find the shortest chain of shared directors between them. Search, or click squares in the web.',
     ),
     ...companyBoxes(from, null),
     button('Surprise me', connectRandomPair),
@@ -467,7 +467,11 @@ function overview(): Content {
       { class: 'lead' },
       `A line means one person sits on both boards. No single person links them all: it’s ${plural(connectors.length, 'director')} with 2 to ${connectors[0]?.seats.length ?? 2} seats each, making ${plural(links.length, 'link')}${all ? ` that chain ${main.size} companies into one web` : ''}.`,
     ),
-    el('p', {}, 'Bigger dots have more links. Click one to see its board.'),
+    el(
+      'p',
+      {},
+      'Bigger squares have more links, and sit nearer the middle of their sector. Click one to see its board.',
+    ),
     el('div', { class: 'tabs' }, tabButton('companies', 'Companies'), tabButton('people', 'People')),
     el(
       'p',
