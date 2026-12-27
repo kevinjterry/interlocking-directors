@@ -183,6 +183,10 @@ export const RANKED = {
   arms: '2025',
 };
 
+/** Shown with the data, so nobody takes a link for an accusation */
+export const MEANING =
+  'Sharing a director is common and usually legal. A link here isn’t evidence of wrongdoing, or of any dealings between the companies. Most people listed sit on only one of these boards.';
+
 export const REPOSITORY = 'https://github.com/kevinjterry/interlocking-directors';
 /** Opens a new GitHub issue, already titled */
 export const reportUrl = (subject: string) =>

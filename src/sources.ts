@@ -1,7 +1,7 @@
 // The sources page: everything the site is built from, with links to the original publishers.
 import './fonts.ts';
 import './style.css';
-import { edgarUrl, loadFile, REPOSITORY, reportUrl } from './data.ts';
+import { edgarUrl, loadFile, MEANING, REPOSITORY, reportUrl } from './data.ts';
 import { $, el, externalLink, longDate, readable } from './dom.ts';
 
 const INTRO: Record<string, string> = {
@@ -51,6 +51,7 @@ async function start() {
       {},
       `Last updated ${longDate(file.asOf)}. Boards change often, so some seats may have changed since.`,
     ),
+    el('p', {}, MEANING),
     ...sections,
     el(
       'section',

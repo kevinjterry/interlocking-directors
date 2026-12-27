@@ -1,5 +1,5 @@
 // The panel beside the map: overview, company, person and "connect two companies".
-import { edgarUrl, RANKED, reportUrl, type Company, type Link } from './data.ts';
+import { edgarUrl, MEANING, RANKED, reportUrl, type Company, type Link } from './data.ts';
 import {
   $,
   el,
@@ -493,6 +493,7 @@ export function aboutData(): Content {
   const missing = graph.companies.filter((c) => c.coverage === 'none').map((c) => c.name);
   return [
     el('h3', {}, 'About the data'),
+    el('p', {}, MEANING),
     el(
       'p',
       {},
